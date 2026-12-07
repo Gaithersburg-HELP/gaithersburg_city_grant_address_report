@@ -188,9 +188,6 @@ End Function
 Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As String, _
                                     ByVal state As String, ByVal zip As String, _
                                     ByVal apiKey As String) As Scripting.Dictionary
-    Dim validatedAddress As Scripting.Dictionary
-    Set validatedAddress = initAddressKey()
-
     Dim url As String
     url = "https://addressvalidation.googleapis.com/v1:validateAddress?key=" & apiKey
 
@@ -216,6 +213,15 @@ Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As S
         Exit Function
     End If
     
+    Set googleValidateQuery = parseGoogleValidation(jsonResult)
+End Function
+
+' Parses JSON dictionary returned by Google Address Validation API
+' Returns address dictionary as described for googleValidateQuery
+Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) As Scripting.Dictionary
+    Dim validatedAddress As Scripting.Dictionary
+    Set validatedAddress = initAddressKey()
+
     On Error GoTo JsonError
     ' Go with USPS CASS address response first, cannot trust Google components
     ' E.g. 600 s frederik dr at 100, gburg, md, 20877, usa: Google components keeps "at 100" instead of Ste 100
@@ -353,12 +359,12 @@ Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As S
     validatedAddress.Item(addressKey.maxLatitude) = jsonResult.Item("result").Item("geocode") _
                                                      .Item("bounds").Item("high").Item("latitude")
     
-    Set googleValidateQuery = validatedAddress
+    Set parseGoogleValidation = validatedAddress
     Exit Function
 
 JsonError:
     MsgBox "Error parsing Google Validation response: " & JsonConverter.ConvertToJson(jsonResult)
-    Set googleValidateQuery = validatedAddress
+    Set parseGoogleValidation = validatedAddress
 End Function
 
 ' Executes REST query on Gaithersburg ARCGIS to see if address envelope
