@@ -73,6 +73,18 @@ Private Function sendQuery(ByVal requestMethod As String, ByVal url As String, _
     End With
 End Function
 
+' Returns number of features in ArcGIS query result
+' - Returns -1 if query failed or ArcGIS returned an error instead of features
+Public Function featureCount(ByVal jsonResult As Scripting.Dictionary) As Long
+    If jsonResult Is Nothing Then
+        featureCount = -1
+    ElseIf Not jsonResult.exists("features") Then
+        featureCount = -1
+    Else
+        featureCount = jsonResult.Item("features").count
+    End If
+End Function
+
 ' Executes REST query on Gaithersburg ArcGIS website Core_Address
 ' Expects Gaithersburg address with no unit type or number
 ' Returns number of results
@@ -105,6 +117,7 @@ End Function
 ' - If all address fields validated, AddressKey.Full will not be vbNullString
 ' - Since only one feature will be returned if not searching with wildcard %,
 '   will always be a fully validated address or vbNullString
+' - If query fails, AddressKey.Full will be vbNullString
 Public Function gburgQuery(ByVal fullAddress As String) As Scripting.Dictionary
     Dim validatedAddress As Scripting.Dictionary
     Set validatedAddress = initAddressKey()
@@ -124,7 +137,7 @@ Public Function gburgQuery(ByVal fullAddress As String) As Scripting.Dictionary
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    If (Not (jsonResult Is Nothing)) And jsonResult.Item("features").count > 0 Then
+    If featureCount(jsonResult) > 0 Then
         ' Since searching on Full_Address, expect only one feature to be returned
         Dim gburgAddress As Scripting.Dictionary
         Set gburgAddress = jsonResult.Item("features").Item(1).Item("attributes")
@@ -183,14 +196,11 @@ End Function
 ' Returns address dictionary of AddressKey Full, StreetAddress, UnitWithNum, Zip, min/max lat/long
 ' - All other keys are set to vbNullString
 ' - If all fields validated, AddressKey.Full will not be vbNullString
-' - Returns Nothing if unable to get a response
+' - Returns Nothing if unable to get a response or unable to parse it
 '@Ignore AssignedByValParameter
 Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As String, _
                                     ByVal state As String, ByVal zip As String, _
                                     ByVal apiKey As String) As Scripting.Dictionary
-    Dim validatedAddress As Scripting.Dictionary
-    Set validatedAddress = initAddressKey()
-
     Dim url As String
     url = "https://addressvalidation.googleapis.com/v1:validateAddress?key=" & apiKey
 
@@ -216,6 +226,16 @@ Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As S
         Exit Function
     End If
     
+    Set googleValidateQuery = parseGoogleValidation(jsonResult)
+End Function
+
+' Parses JSON dictionary returned by Google Address Validation API
+' Returns address dictionary as described for googleValidateQuery
+' - Returns Nothing after showing the error to the user if unable to parse the response
+Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) As Scripting.Dictionary
+    Dim validatedAddress As Scripting.Dictionary
+    Set validatedAddress = initAddressKey()
+
     On Error GoTo JsonError
     ' Go with USPS CASS address response first, cannot trust Google components
     ' E.g. 600 s frederik dr at 100, gburg, md, 20877, usa: Google components keeps "at 100" instead of Ste 100
@@ -353,16 +373,22 @@ Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As S
     validatedAddress.Item(addressKey.maxLatitude) = jsonResult.Item("result").Item("geocode") _
                                                      .Item("bounds").Item("high").Item("latitude")
     
-    Set googleValidateQuery = validatedAddress
+    Set parseGoogleValidation = validatedAddress
     Exit Function
 
 JsonError:
-    MsgBox "Error parsing Google Validation response: " & JsonConverter.ConvertToJson(jsonResult)
-    Set googleValidateQuery = validatedAddress
+    Dim errorDetails As String
+    errorDetails = "Error " & Err.Number & ": " & Err.Description
+    MsgBox "Error parsing Google Validation response. Press Ctrl+C to copy this message " & _
+           "and send it to Jimmy, then click OK to continue. " & _
+           "You can reattempt validation on this record later." & vbCrLf & vbCrLf & _
+           errorDetails & vbCrLf & JsonConverter.ConvertToJson(jsonResult)
+    Set parseGoogleValidation = Nothing
 End Function
 
 ' Executes REST query on Gaithersburg ARCGIS to see if address envelope
 ' intersects Gaithersburg boundaries
+' - Returns True if query fails, since cannot rule out that address is in Gaithersburg
 Public Function possibleInGburgQuery(ByVal minLongitude As Double, ByVal minLatitude As Double, _
                                      ByVal maxLongitude As Double, ByVal maxLatitude As Double) As Boolean
     Dim queryString As String
@@ -376,6 +402,6 @@ Public Function possibleInGburgQuery(ByVal minLongitude As Double, ByVal minLati
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    possibleInGburgQuery = (Not (jsonResult Is Nothing)) And jsonResult.Item("features").count > 0
+    possibleInGburgQuery = featureCount(jsonResult) <> 0
 End Function
 
