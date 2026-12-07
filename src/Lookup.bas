@@ -183,7 +183,7 @@ End Function
 ' Returns address dictionary of AddressKey Full, StreetAddress, UnitWithNum, Zip, min/max lat/long
 ' - All other keys are set to vbNullString
 ' - If all fields validated, AddressKey.Full will not be vbNullString
-' - Returns Nothing if unable to get a response
+' - Returns Nothing if unable to get a response or unable to parse it
 '@Ignore AssignedByValParameter
 Public Function googleValidateQuery(ByVal fullAddress As String, ByVal city As String, _
                                     ByVal state As String, ByVal zip As String, _
@@ -218,6 +218,7 @@ End Function
 
 ' Parses JSON dictionary returned by Google Address Validation API
 ' Returns address dictionary as described for googleValidateQuery
+' - Returns Nothing after showing the error to the user if unable to parse the response
 Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) As Scripting.Dictionary
     Dim validatedAddress As Scripting.Dictionary
     Set validatedAddress = initAddressKey()
@@ -363,8 +364,13 @@ Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) 
     Exit Function
 
 JsonError:
-    MsgBox "Error parsing Google Validation response: " & JsonConverter.ConvertToJson(jsonResult)
-    Set parseGoogleValidation = validatedAddress
+    Dim errorDetails As String
+    errorDetails = "Error " & Err.Number & ": " & Err.Description
+    MsgBox "Error parsing Google Validation response. Press Ctrl+C to copy this message " & _
+           "and send it to Jimmy, then click OK to continue. " & _
+           "You can reattempt validation on this record later." & vbCrLf & vbCrLf & _
+           errorDetails & vbCrLf & JsonConverter.ConvertToJson(jsonResult)
+    Set parseGoogleValidation = Nothing
 End Function
 
 ' Executes REST query on Gaithersburg ARCGIS to see if address envelope
