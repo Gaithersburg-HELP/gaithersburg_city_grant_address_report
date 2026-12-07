@@ -74,8 +74,15 @@ Private Function sendQuery(ByVal requestMethod As String, ByVal url As String, _
 End Function
 
 ' Returns number of features in ArcGIS query result
+' - Returns -1 if query failed or ArcGIS returned an error instead of features
 Public Function featureCount(ByVal jsonResult As Scripting.Dictionary) As Long
-    featureCount = jsonResult.Item("features").count
+    If jsonResult Is Nothing Then
+        featureCount = -1
+    ElseIf Not jsonResult.exists("features") Then
+        featureCount = -1
+    Else
+        featureCount = jsonResult.Item("features").count
+    End If
 End Function
 
 ' Executes REST query on Gaithersburg ArcGIS website Core_Address
@@ -110,6 +117,7 @@ End Function
 ' - If all address fields validated, AddressKey.Full will not be vbNullString
 ' - Since only one feature will be returned if not searching with wildcard %,
 '   will always be a fully validated address or vbNullString
+' - If query fails, AddressKey.Full will be vbNullString
 Public Function gburgQuery(ByVal fullAddress As String) As Scripting.Dictionary
     Dim validatedAddress As Scripting.Dictionary
     Set validatedAddress = initAddressKey()
@@ -129,7 +137,7 @@ Public Function gburgQuery(ByVal fullAddress As String) As Scripting.Dictionary
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    If (Not (jsonResult Is Nothing)) And featureCount(jsonResult) > 0 Then
+    If featureCount(jsonResult) > 0 Then
         ' Since searching on Full_Address, expect only one feature to be returned
         Dim gburgAddress As Scripting.Dictionary
         Set gburgAddress = jsonResult.Item("features").Item(1).Item("attributes")
@@ -380,6 +388,7 @@ End Function
 
 ' Executes REST query on Gaithersburg ARCGIS to see if address envelope
 ' intersects Gaithersburg boundaries
+' - Returns True if query fails, since cannot rule out that address is in Gaithersburg
 Public Function possibleInGburgQuery(ByVal minLongitude As Double, ByVal minLatitude As Double, _
                                      ByVal maxLongitude As Double, ByVal maxLatitude As Double) As Boolean
     Dim queryString As String
@@ -393,6 +402,6 @@ Public Function possibleInGburgQuery(ByVal minLongitude As Double, ByVal minLati
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    possibleInGburgQuery = (Not (jsonResult Is Nothing)) And featureCount(jsonResult) > 0
+    possibleInGburgQuery = featureCount(jsonResult) <> 0
 End Function
 
