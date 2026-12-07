@@ -90,3 +90,43 @@ Public Sub TestParseGoogleMissingUspsAddress() ' Issue #6
 TestFail:
     Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
 End Sub
+
+'@TestMethod
+Public Sub TestFeatureCount()
+    On Error GoTo TestFail
+    
+    Assert.isTrue Lookup.featureCount(JsonConverter.ParseJson("{""features"":[]}")) = 0, "Count incorrect for no features"
+    Assert.isTrue Lookup.featureCount(JsonConverter.ParseJson( _
+        "{""features"":[{""attributes"":{""OBJECTID"":1}},{""attributes"":{""OBJECTID"":2}}]}")) = 2, _
+        "Count incorrect for two features"
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+End Sub
+
+'@TestMethod
+Public Sub TestFeatureCountNoResponse()
+    On Error GoTo TestFail
+    
+    ' sendQuery returns Nothing if the request fails
+    Assert.isTrue Lookup.featureCount(Nothing) = -1, "Count incorrect for no response"
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+End Sub
+
+'@TestMethod
+Public Sub TestFeatureCountArcGISError()
+    On Error GoTo TestFail
+    
+    ' ArcGIS reports a failed query with HTTP 200 and an error object instead of features
+    Assert.isTrue Lookup.featureCount(JsonConverter.ParseJson( _
+        "{""error"":{""code"":400,""message"":""Unable to complete operation."",""details"":[]}}")) = -1, _
+        "Count incorrect for ArcGIS error"
+    
+    Exit Sub
+TestFail:
+    Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+End Sub

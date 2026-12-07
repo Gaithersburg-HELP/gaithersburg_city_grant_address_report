@@ -73,6 +73,11 @@ Private Function sendQuery(ByVal requestMethod As String, ByVal url As String, _
     End With
 End Function
 
+' Returns number of features in ArcGIS query result
+Public Function featureCount(ByVal jsonResult As Scripting.Dictionary) As Long
+    featureCount = jsonResult.Item("features").count
+End Function
+
 ' Executes REST query on Gaithersburg ArcGIS website Core_Address
 ' Expects Gaithersburg address with no unit type or number
 ' Returns number of results
@@ -124,7 +129,7 @@ Public Function gburgQuery(ByVal fullAddress As String) As Scripting.Dictionary
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    If (Not (jsonResult Is Nothing)) And jsonResult.Item("features").count > 0 Then
+    If (Not (jsonResult Is Nothing)) And featureCount(jsonResult) > 0 Then
         ' Since searching on Full_Address, expect only one feature to be returned
         Dim gburgAddress As Scripting.Dictionary
         Set gburgAddress = jsonResult.Item("features").Item(1).Item("attributes")
@@ -388,6 +393,6 @@ Public Function possibleInGburgQuery(ByVal minLongitude As Double, ByVal minLati
     Dim jsonResult As Scripting.Dictionary
     Set jsonResult = sendQuery("GET", queryString, "application/x-www-form-urlencoded", vbNullString)
     
-    possibleInGburgQuery = (Not (jsonResult Is Nothing)) And jsonResult.Item("features").count > 0
+    possibleInGburgQuery = (Not (jsonResult Is Nothing)) And featureCount(jsonResult) > 0
 End Function
 
