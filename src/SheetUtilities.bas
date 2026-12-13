@@ -529,7 +529,8 @@ Public Function sortArr(ByRef arr() As Variant) As Variant()
     sorted = arr
 
     ' Bubble sort
-    Dim i As Long, j As Long
+    Dim i As Long
+    Dim j As Long
     Dim temp As Variant
     For i = LBound(sorted) To UBound(sorted) - 1
         For j = i + 1 To UBound(sorted)
