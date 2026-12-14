@@ -1,0 +1,26 @@
+Guest ID,Address,Apartment/Suite,City/Town,State/Province,Zip/Postal Code,Test notes
+7511,2 GENTLE CT,,Montgomery Village,MD,20886,shouldn't match 902 Gentlewood St. valid address but not in gaithersburg
+7544,501A S. Frederick Ave,1,Gaithersburg,MD,20877,"period after prefix, should match Road_Name ""Frederick"", Road_Prefix_Dir ""S"""
+3575,4 N GIRARD ST E,103  Room 1,Gaithersburg,MD,20877,fake address but should split prefix and postfix correctly and match Girard St
+6468,742 QUINCE ORCHARD BLVD,T1,Gaithersburg,MD,20878,"multiple apartments at this address, should mark as in city without question"
+7728,9 E Deer Park DR,305,Gaithersburg,MD,20877,shouldn't delete E in street name
+6842,200 OLDE TOWNE  AVE,202,Gaithersburg,MD,20877,remove multiple spaces
+6570,20 ONEILL DR,5,Gaithersburg,MD,20877,missing apostrophe in O'Neill
+7685,28 Oneil Dr,1,Gaithersburg,MD,20877,missing apostrophe and misspelling
+1567,20 O'NEILL DR,5,Gaithersburg,MD,20877,with apostrophe
+8888,534 Odendhal AVE,,Gaithersburg,MD,20877,missing apostrophe in Odend'hal
+9999,534 Odend'hal Dr,5,Gaithersburg,MD,20877,with apostrophe
+4125,3 MCCAUSLAND PL,202,Gaithersburg,MD,20877,mccausland pl renamed to prism pl
+2260,405 CHRISTOPHER AVE,T3,Gaithersburg,MD,20879,tracking number 18 is disabled Adult Underwear
+7514,413 MUDDY BRANCH RD,T2,Gaithersburg,MD,20878,tracking number 9 is disabled Diapers
+7514,413 MUDDY BRANCH RD,T2,Gaithersburg,MD,20878,test multiple tracking methods
+Napster Rainman,19718 Circle,,Darnestown,MD,20874,one word address should discard due to not being in a city zip code
+Panoply Toilet Seat,13308,,Germantown,MD,20874,number only address
+Rapier Human,200 N Ho,,Rockville,MD,20850,prefix + street name only address
+1111,101 Odendhal AVE,1007,Gaitheburg,ME,20870,"incorrect city, state, zip"
+7728,9 E Deer Park DR,305,Gaithersburg,MD,20877,"repeated visit same date different service, should not merge rx"
+7728,9 E Deer Park DR,305,Gaithersburg,MD,20877,should merge rx
+1001,901 Russell Ave,Suite 201,Gaithersburg,MD,20877,suite in apartment should be ste
+1002,409 Christopher Ave,T3 RM 1,Gaithersburg,MD,20879,"apostrophe in name, multiple apartment should match Apt T3"
+9999,537 Odend'hal Dr,,Gaithersburg,MD,20877,"test tracking method & rx merge and totals, takes updated address"
+9998,501A S Frederick Ave,0,Gaithersburg,MD,20877,"wrong apartment, right address, should require user verification"
