@@ -4,7 +4,7 @@ Option Explicit
 
 Public Sub setClipboardToBlankLine()
     ' copy a blank cell, other methods don't work, see issue #7
-    PasteAddrsSheet.Cells.Item(1, 4).Copy
+    PasteRecordsSheet.Cells.Item(1, 4).Copy
 End Sub
 
 Public Function sheetToCSVArray(ByVal sheetName As String, Optional ByVal rng As Range = Nothing) As String()
@@ -18,7 +18,7 @@ Public Function sheetToCSVArray(ByVal sheetName As String, Optional ByVal rng As
     End If
     
     Dim TempWB As Workbook
-    Set TempWB = Application.Workbooks.Add(1)
+    Set TempWB = Application.Workbooks.add(1)
     ' NOTE following method sometimes fails (race condition?) if doing this in a new app
     ' or possibly started happening after protecting sheets or Application.Visible
     TempWB.Sheets.[_Default](1).Range("A1").PasteSpecial Paste:=xlPasteValues
@@ -54,15 +54,49 @@ Public Sub CompareSheetCSV(ByVal Assert As Object, ByVal sheetName As String, By
 End Sub
 
 Public Function getAPIKeyRng() As Range
-    Set getAPIKeyRng = PasteAddrsSheet.Range("C1")
+    Set getAPIKeyRng = PasteRecordsSheet.Range("C1")
 End Function
 
+'@Description("Returns blank row after all data, assuming Column A is filled in last row")
+Public Function getBlankRow(ByVal sheetName As String) As Range
+    Dim sheet As Worksheet
+    Set sheet = ThisWorkbook.Worksheets.[_Default](sheetName)
+    
+    Set getBlankRow = sheet.Rows.Item(sheet.Rows.Item(sheet.Rows.count).End(xlUp).row + 1)
+End Function
+
+
 Public Function getVersionNum() As String
-    getVersionNum = PasteAddrsSheet.Cells.Item(1, 1).Value
+    getVersionNum = PasteRecordsSheet.Cells.Item(1, 1).Value
 End Function
 
 Public Function getUserEntryFieldsRng() As Range
     Set getUserEntryFieldsRng = Application.Intersect(AutocorrectAddrsSheet.Range("D:F"), getDataRng(AutocorrectAddrsSheet))
+End Function
+
+Public Function getInCityCodeStr(ByVal code As InCityCode) As String
+    Select Case code
+        Case InCityCode.FailedAutocorrectInCity
+            getInCityCodeStr = "Could be but failed autocorrection"
+        Case InCityCode.NotYetAutocorrected
+            getInCityCodeStr = "Need autocorrection"
+        Case InCityCode.NeedToReverify
+            getInCityCodeStr = "Need to reverify"
+        Case InCityCode.FailedAutocorrectNotInCity
+            getInCityCodeStr = "No: Failed autocorrection and geocoded not in city"
+        Case InCityCode.ValidNotInCity
+            getInCityCodeStr = "No: Valid address"
+        Case InCityCode.ValidInCity
+            getInCityCodeStr = "Yes"
+        Case InCityCode.Uncorrectable
+            getInCityCodeStr = "Z_discard"
+        Case Else 'vbNullString are always sorted to the bottom when sorting sheets
+            getInCityCodeStr = vbNullString
+    End Select
+End Function
+
+Public Function getInCityCol() As Long
+    getInCityCol = 2
 End Function
 
 Public Function getUserEditedCol() As Long
@@ -87,7 +121,7 @@ Public Sub ClearAll()
     Application.StatusBar = False
     
     Dim i As Long
-    For i = 1 To ThisWorkbook.Sheets.Count
+    For i = 1 To ThisWorkbook.Sheets.count
         getDataRng(ThisWorkbook.Sheets.[_Default](i)).ClearContents
     Next
     
@@ -95,12 +129,122 @@ Public Sub ClearAll()
    PasteRxSheet.Columns.Item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
 End Sub
 
-
 Public Sub TestSetupCleanup()
-    If Not MacroEntry(PasteAddrsSheet) Then
-        Err.Raise 514, Description:="Cannot run test with filters enabled"
+    If Not MacroEntry(PasteRecordsSheet) Then
+        err.Raise 514, Description:="Cannot run test with filters enabled"
     End If
         
     ClearAll
-    MacroExit PasteAddrsSheet
+    MacroExit PasteRecordsSheet
+End Sub
+
+'@Description("Replaces 2 or 3 spaces with single space with nullstring, returns result as ProperCase")
+'@Ignore AssignedByValParameter
+Public Function CleanString(ByVal str As String) As String
+    str = Trim$(str)
+    str = Replace(str, "   ", " ")
+    str = Replace(str, "  ", " ")
+    ' Street numbers can have periods, see https://pe.usps.com/text/pub28/28c2_013.htm
+    CleanString = StrConv(str, vbProperCase)
+End Function
+
+
+'@Description("Trims off first word. Returns [trimmed first word with no spaces, rest of string with no spaces before (blank if only one word)]")
+Public Function LWordTrim(ByVal str As String) As String()
+    Dim firstWord As String
+    Dim spaceIndex As Long
+    spaceIndex = InStr(1, str, " ", vbTextCompare)
+    If (spaceIndex <> 0) Then
+        firstWord = Left$(str, spaceIndex - 1)
+        LWordTrim = Split(firstWord & "|" & Right$(str, Len(str) - spaceIndex), "|")
+    Else
+        LWordTrim = Split(str & "|", "|")
+    End If
+End Function
+
+Public Function getValidatedAddressCol() As Long
+    getValidatedAddressCol = 4
+End Function
+
+Public Function getErrorCol() As Long
+    getErrorCol = 1
+End Function
+
+Public Sub SortAddresses()
+    Dim rng As Range
+    Set rng = getDataRng(AutocorrectAddrsSheet)
+    
+    Dim row As Variant
+    For Each row In rng.Rows
+        ' insert second word of address into temporary sort column to right of data
+        ' NOTE don't use column to left of data, when tests fail then sometimes this
+        ' column doesn't get deleted
+        row.Offset(0, 1).Cells(1, rng.Columns.count).Value = LWordTrim(LWordTrim(row.Cells(1, getValidatedAddressCol()).Value)(1))(0)
+    Next row
+    
+    Dim rngWithSortCol As Range
+    Set rngWithSortCol = rng.Resize(ColumnSize:=rng.Columns.count + 1)
+
+    rngWithSortCol.Sort _
+        key1:=rngWithSortCol.Cells.Item(1, getErrorCol()), _
+        key2:=rngWithSortCol.Cells.Item(1, getInCityCol()), _
+        key3:=rngWithSortCol.Cells.Item(1, rngWithSortCol.Columns.count), _
+        order1:=xlAscending, Order2:=xlAscending, Order3:=xlAscending, _
+        Header:=xlNo
+        
+    rngWithSortCol.Columns.Item(rngWithSortCol.Columns.count).EntireColumn.Clear
+End Sub
+
+Private Sub SortRecord(ByVal wsheet As Worksheet)
+    Dim rng As Range
+    Set rng = getDataRng(wsheet)
+    
+    rng.Sort _
+        key1:=rng.Cells.Item(1, getVisitDateCol()), _
+        order1:=xlAscending, Header:=xlNo
+End Sub
+
+Public Sub SortRecords()
+    SortRecord PasteRecordsSheet
+    SortRecord PasteRxSheet
+End Sub
+
+Public Function getReportStNoCol() As Long
+    getReportStNoCol = 2
+End Function
+
+Public Function getReportStNameCol() As Long
+    getReportStNameCol = 3
+End Function
+
+Public Function getReportStTypeCol() As Long
+    getReportStTypeCol = 4
+End Function
+
+Public Function getReportAptNoCol() As Long
+    getReportAptNoCol = 6
+End Function
+
+Public Function getDataStartCol() As Long
+    getDataStartCol = getErrorCol() + 1
+End Function
+
+Private Sub SortReport(ByVal wsheet As Worksheet)
+    wsheet.Activate
+    getDataRng(wsheet).Select
+    With wsheet.Sort
+        .SortFields.Clear
+        .SortFields.add key:=Selection.Columns(getReportStNameCol()), Order:=xlAscending
+        .SortFields.add key:=Selection.Columns(getReportStNoCol()), Order:=xlAscending
+        .SortFields.add key:=Selection.Columns(getReportStTypeCol()), Order:=xlAscending
+        .SortFields.add key:=Selection.Columns(getReportAptNoCol()), Order:=xlAscending
+        .Header = xlNo
+        .SetRange Selection
+        .Apply
+    End With
+End Sub
+
+Public Sub SortReports()
+    SortReport NonRxReportSheet
+    SortReport RxReportSheet
 End Sub

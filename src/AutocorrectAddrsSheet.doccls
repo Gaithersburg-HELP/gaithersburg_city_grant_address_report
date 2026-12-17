@@ -13,6 +13,7 @@ Private Sub Worksheet_Change(ByVal Target As Range)
         Dim row As Variant
         For Each row In Target.Rows
             Me.Rows.Item(row.row).Cells(1, getUserEditedCol).Value = True
+            Me.Rows.Item(row.row).Cells(1, getInCityCol).Value = InCityCode.NeedToReverify
         Next row
         
         ProtectSheet Me

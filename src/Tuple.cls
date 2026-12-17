@@ -1,0 +1,16 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Tuple"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+'@Folder("City_Grant_Address_Report.src")
+Option Explicit
+
+Public id As String
+
+Public Sub merge(ByVal tup As tuple)
+End Sub
