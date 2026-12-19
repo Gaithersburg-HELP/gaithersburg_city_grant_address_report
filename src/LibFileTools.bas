@@ -531,7 +531,7 @@ Public Function BrowseForFiles(Optional ByRef initialPath As String _
     End If
     '
     With filePicker
-        If LenB(dialogTitle) > 0 Then .Title = dialogTitle Else .Title = vbNullString
+        If LenB(dialogTitle) > 0 Then .title = dialogTitle Else .title = vbNullString
         If LenB(initialPath) > 0 Then
             If IsFolder(initialPath) Then
                 .InitialFileName = BuildPath(initialPath, vbNullString)
@@ -722,7 +722,7 @@ Public Function BrowseForFolder(Optional ByRef initialPath As String _
     End If
     '
     With folderPicker
-        If LenB(dialogTitle) > 0 Then .Title = dialogTitle Else .Title = vbNullString
+        If LenB(dialogTitle) > 0 Then .title = dialogTitle Else .title = vbNullString
         If LenB(initDir) > 0 Then
             .InitialFileName = initDir
         ElseIf LenB(.InitialFileName) = 0 Then
@@ -739,7 +739,7 @@ Public Function BrowseForFolder(Optional ByRef initialPath As String _
             .InitialFileName = BuildPath(.InitialFileName, vbNullString)
         End If
         If .Show = actionButton Then
-            .InitialFileName = .SelectedItems.Item(1)
+            .InitialFileName = .SelectedItems.item(1)
             BrowseForFolder = .InitialFileName
         End If
     End With
@@ -1231,7 +1231,7 @@ Public Function DeleteFolder(ByRef folderPath As String _
     '
     Set collFolders = GetFolders(fixedPath, True, True, True)
     For i = collFolders.count To 1 Step -1 'From bottom to top level
-        If Not DeleteBottomMostFolder(collFolders.Item(i)) Then Exit Function
+        If Not DeleteBottomMostFolder(collFolders.item(i)) Then Exit Function
     Next i
     '
     DeleteFolder = DeleteBottomMostFolder(fixedPath)

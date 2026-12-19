@@ -11,9 +11,9 @@ Private Sub Worksheet_Change(ByVal Target As Range)
         Me.Unprotect
         
         Dim row As Variant
-        For Each row In Target.Rows
-            Me.Rows.Item(row.row).Cells(1, getUserEditedCol).Value = True
-            Me.Rows.Item(row.row).Cells(1, getInCityCol).Value = InCityCode.NeedToReverify
+        For Each row In Target.rows
+            Me.rows.item(row.row).Cells(1, getUserEditedCol).Value = True
+            Me.rows.item(row.row).Cells(1, getInCityCol).Value = InCityCode.NeedToReverify
         Next row
         
         ProtectSheet Me

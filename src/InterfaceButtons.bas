@@ -46,16 +46,16 @@ Public Sub MacroExit(ByVal wsheetToReturn As Worksheet)
     AutocorrectAddrsSheet.macroIsRunning = False
 End Sub
 
-Private Sub PasteRecords(ByVal sheet As Worksheet)
+Public Sub PasteRecords(ByVal sheet As Worksheet)
     ' NOTE not using MacroEntry here, it disables PasteSpecial for some reason
     ' Using Allow Edit Ranges
     
     sheet.Activate
     Application.ScreenUpdating = False
 
-    getBlankRow(sheet.Name).Cells.Item(1, getDataStartCol()).PasteSpecial Paste:=xlPasteValues
+    getBlankRow(sheet.Name).Cells.item(1, getDataStartCol()).PasteSpecial Paste:=xlPasteValues
     
-    sheet.Cells.Item(1, 1).Select
+    sheet.Cells.item(1, 1).Select
     Application.ScreenUpdating = True
 End Sub
 

@@ -48,7 +48,7 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String)
     Set rngToCopy = bookToCopy.Sheets.[_Default](1).UsedRange.Offset(1, 0)
     
     ' Skip header row and last test notes column
-    Set rngToCopy = rngToCopy.Resize(rngToCopy.Rows.count - 1, rngToCopy.Columns.count - 1)
+    Set rngToCopy = rngToCopy.Resize(rngToCopy.rows.count - 1, rngToCopy.Columns.count - 1)
     rngToCopy.Copy
     
     ThisWorkbook.Activate
@@ -59,7 +59,11 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String)
     bookToCopy.Close
 End Sub
 
-Public Sub PasteAddrsTestRecords(ByVal csvPath As String)
+Private Sub PasteIntoAddrs()
+    PasteRecords AutocorrectAddrsSheet
+End Sub
+
+Public Sub PasteByUserAddrsTestRecords(ByVal csvPath As String)
     PasteTestRecords csvPath, "InterfaceButtons.PasteAddAddrsRecords"
 End Sub
 
@@ -68,18 +72,17 @@ Public Sub OutputTestFail(ByVal Assert As Object)
 End Sub
 
 '@TestMethod
-Public Sub TestAllAddresses()
+Public Sub TestAllAddresses_1()
     On Error GoTo TestFail
     
     Fakes.MsgBox.Returns vbYes
     
     MacroEntry PasteRecordsSheet
-    PasteAddrsTestRecords ThisWorkbook.path & "\testdata\AllAddresses_1.csv"
+    PasteByUserAddrsTestRecords ThisWorkbook.path & "\testdata\AllAddresses_1.csv"
     
     Fakes.MsgBox.Verify.Once
     CompareSheetCSV Assert, AutocorrectAddrsSheet.Name, ThisWorkbook.path & "\testdata\AllAddresses_1_Addrs.csv"
-    ' TODO rest of this test
-    
+ 
     Exit Sub
 TestFail:
     OutputTestFail Assert

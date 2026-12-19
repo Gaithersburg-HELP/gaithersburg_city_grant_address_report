@@ -4,8 +4,19 @@ Option Explicit
 
 Public Sub setClipboardToBlankLine()
     ' copy a blank cell, other methods don't work, see issue #7
-    PasteRecordsSheet.Cells.Item(1, 4).Copy
+    PasteRecordsSheet.Cells.item(1, 4).Copy
 End Sub
+
+'@Description("Does NOT clone object items")
+Public Function cloneCollection(ByVal col As Collection) As Collection
+    Dim result As Collection
+    Set result = New Collection
+    Dim item As Variant
+    For Each item In col
+        result.add item
+    Next
+    Set cloneCollection = result
+End Function
 
 Public Function sheetToCSVArray(ByVal sheetName As String, Optional ByVal rng As Range = Nothing) As String()
     ' From https://stackoverflow.com/a/37038840/13342792
@@ -62,12 +73,12 @@ Public Function getBlankRow(ByVal sheetName As String) As Range
     Dim sheet As Worksheet
     Set sheet = ThisWorkbook.Worksheets.[_Default](sheetName)
     
-    Set getBlankRow = sheet.Rows.Item(sheet.Rows.Item(sheet.Rows.count).End(xlUp).row + 1)
+    Set getBlankRow = sheet.rows.item(sheet.rows.item(sheet.rows.count).End(xlUp).row + 1)
 End Function
 
 
 Public Function getVersionNum() As String
-    getVersionNum = PasteRecordsSheet.Cells.Item(1, 1).Value
+    getVersionNum = PasteRecordsSheet.Cells.item(1, 1).Value
 End Function
 
 Public Function getUserEntryFieldsRng() As Range
@@ -125,8 +136,8 @@ Public Sub ClearAll()
         getDataRng(ThisWorkbook.Sheets.[_Default](i)).ClearContents
     Next
     
-   PasteRecordsSheet.Columns.Item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
-   PasteRxSheet.Columns.Item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
+   PasteRecordsSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
+   PasteRxSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
 End Sub
 
 Public Sub TestSetupCleanup()
@@ -175,7 +186,7 @@ Public Sub SortAddresses()
     Set rng = getDataRng(AutocorrectAddrsSheet)
     
     Dim row As Variant
-    For Each row In rng.Rows
+    For Each row In rng.rows
         ' insert second word of address into temporary sort column to right of data
         ' NOTE don't use column to left of data, when tests fail then sometimes this
         ' column doesn't get deleted
@@ -186,13 +197,13 @@ Public Sub SortAddresses()
     Set rngWithSortCol = rng.Resize(ColumnSize:=rng.Columns.count + 1)
 
     rngWithSortCol.Sort _
-        key1:=rngWithSortCol.Cells.Item(1, getErrorCol()), _
-        key2:=rngWithSortCol.Cells.Item(1, getInCityCol()), _
-        key3:=rngWithSortCol.Cells.Item(1, rngWithSortCol.Columns.count), _
+        key1:=rngWithSortCol.Cells.item(1, getErrorCol()), _
+        key2:=rngWithSortCol.Cells.item(1, getInCityCol()), _
+        key3:=rngWithSortCol.Cells.item(1, rngWithSortCol.Columns.count), _
         order1:=xlAscending, Order2:=xlAscending, Order3:=xlAscending, _
         Header:=xlNo
         
-    rngWithSortCol.Columns.Item(rngWithSortCol.Columns.count).EntireColumn.Clear
+    rngWithSortCol.Columns.item(rngWithSortCol.Columns.count).EntireColumn.Clear
 End Sub
 
 Private Sub SortRecord(ByVal wsheet As Worksheet)
@@ -200,7 +211,7 @@ Private Sub SortRecord(ByVal wsheet As Worksheet)
     Set rng = getDataRng(wsheet)
     
     rng.Sort _
-        key1:=rng.Cells.Item(1, getVisitDateCol()), _
+        key1:=rng.Cells.item(1, getVisitDateCol()), _
         order1:=xlAscending, Header:=xlNo
 End Sub
 

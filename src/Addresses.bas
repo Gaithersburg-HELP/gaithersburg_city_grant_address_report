@@ -44,14 +44,14 @@ Private Function loadAddresses() As Tuples
     
     Dim i As Long
     i = 1
-    Do While i <= addressRange.Rows.count
+    Do While i <= addressRange.rows.count
         Dim Address As AddressTuple
         Set Address = loadAddrFromAddrsSheet(i)
         
         addresses.add Address
         i = i + 1
         
-        Application.StatusBar = "Loading address " & i & " of " & addressRange.Rows.count
+        Application.StatusBar = "Loading address " & i & " of " & addressRange.rows.count
     Loop
     
     Application.StatusBar = appStatus
@@ -97,7 +97,7 @@ End Function
 '@Description("Autocorrects address using Google API, then validates against Gaithersburg database and sets InCityCode")
 Private Sub autocorrectAndValidateGburgAddress(ByVal addr As AddressTuple, ByVal autocorrectValidated As Boolean)
     Dim addressAPIKey As String
-    addressAPIKey = getAPIKeys().Item(addressValidationKeyname)
+    addressAPIKey = getAPIKeys().item(addressValidationKeyname)
         
     Dim isDPVConfirmed As Boolean
     isDPVConfirmed = False
@@ -192,7 +192,7 @@ End Sub
 
 Public Sub validateAddress(ByVal addr As AddressTuple)
     Dim addressAPIKey As String
-    addressAPIKey = getAPIKeys().Item(addressValidationKeyname)
+    addressAPIKey = getAPIKeys().item(addressValidationKeyname)
     
     Select Case addr.InCity
         Case InCityCode.Uncorrectable, InCityCode.ValidInCity, InCityCode.ValidNotInCity, InCityCode.FailedAutocorrectNotInCity
@@ -234,13 +234,13 @@ Public Sub addAddresses()
     i = 1
     Dim addrToAdd As AddressTuple
     Dim tup As tuple
-    Do While i < pastedRng.Rows.count
+    Do While i < pastedRng.rows.count
         Set addrToAdd = loadAddrFromPastedSheet(i)
         Set tup = addrToAdd
         
         addresses.add tup
         
-        Application.StatusBar = "Adding record " & (i) & " of " & (pastedRng.Rows.count)
+        Application.StatusBar = "Adding record " & (i) & " of " & (pastedRng.rows.count)
         ' yield execution so Excel remains responsive and user can hit Esc
         DoEvents
         i = i + 1
@@ -307,7 +307,7 @@ ValidationError:
     
     SortAddresses
     
-    Totals.computeAndWriteNonRxTotals
+    totals.computeAndWriteNonRxTotals
     
     Application.StatusBar = appStatus
 End Sub

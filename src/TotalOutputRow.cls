@@ -1,0 +1,63 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "TotalOutputRow"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = False
+'@Folder("City_Grant_Address_Report.src.totals")
+Option Explicit
+
+Public title As String
+Public q1 As Long
+Public q2 As Long
+Public q3 As Long
+Public q4 As Long
+Public annual As Long
+Public jan As Long
+Public feb As Long
+Public mar As Long
+Public apr As Long
+Public may As Long
+Public jun As Long
+Public jul As Long
+Public aug As Long
+Public sep As Long
+Public oct As Long
+Public nov As Long
+Public dec As Long
+
+Public organization As String
+Public streetNo As String
+Public streetName As String
+Public streetType As String
+Public unit As String
+Public unitNum As String
+Public city As String
+Public state As String
+Public initials As String
+Public numHouseholdMembers As Long
+Public numAdults As Long
+Public numChildren As Long
+
+Private Sub Class_Initialize()
+    q1 = -1
+    q2 = -1
+    q3 = -1
+    q4 = -1
+    annual = -1
+    jan = -1
+    feb = -1
+    mar = -1
+    apr = -1
+    may = -1
+    jun = -1
+    jul = -1
+    aug = -1
+    sep = -1
+    oct = -1
+    nov = -1
+    dec = -1
+End Sub

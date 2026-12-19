@@ -17,7 +17,7 @@ Public Enum addressKey
     Full = 0 ' StreetAddress + UnitType + UnitNum
     streetNum = 1
     PrefixedStreetname = 2 ' Prefix + Street Name only, no StreetType or Postfix
-    StreetType = 3
+    streetType = 3
     Postfix = 4
     unitType = 5
     unitNum = 6
@@ -38,7 +38,7 @@ Private Sub Class_Initialize()
     pAddress.add addressKey.Full, vbNullString
     pAddress.add addressKey.streetNum, vbNullString
     pAddress.add addressKey.PrefixedStreetname, vbNullString
-    pAddress.add addressKey.StreetType, vbNullString
+    pAddress.add addressKey.streetType, vbNullString
     pAddress.add addressKey.Postfix, vbNullString
     pAddress.add addressKey.unitType, vbNullString
     pAddress.add addressKey.unitNum, vbNullString
@@ -51,17 +51,17 @@ Private Sub Class_Initialize()
 End Sub
 
 Public Sub setAddressField(ByVal key As addressKey, ByVal val As String)
-    pAddress.Item(key) = val
+    pAddress.item(key) = val
 End Sub
 
 Public Function getAddressField(ByVal key As addressKey) As String
-    getAddressField = pAddress.Item(key)
+    getAddressField = pAddress.item(key)
 End Function
 
 Public Sub setGeoField(ByVal key As geoKey, ByVal val As Double)
-    pAddress.Item(key) = val
+    pAddress.item(key) = val
 End Sub
 
 Public Function getGeoField(ByVal key As geoKey) As Double
-    getGeoField = pAddress.Item(key)
+    getGeoField = pAddress.item(key)
 End Function

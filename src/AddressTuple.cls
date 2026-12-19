@@ -7,7 +7,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
-'@Folder("City_Grant_Address_Report.src")
+'@Folder "City_Grant_Address_Report.src.tuple"
 Option Explicit
 
 Implements tuple
@@ -326,7 +326,7 @@ Private Function getFormattedSplitAddr(ByVal returnRaw As Boolean) As Address
     End If
     
     splitAddr.setAddressField addressKey.PrefixedStreetname, splitTypeArr(0)
-    splitAddr.setAddressField addressKey.StreetType, splitTypeArr(1)
+    splitAddr.setAddressField addressKey.streetType, splitTypeArr(1)
     splitAddr.setAddressField addressKey.Postfix, streetPostfix
     
     Dim splitUnitArr() As String
@@ -459,3 +459,4 @@ Public Sub verifyIsCorrectable()
         SetInCity (InCityCode.Uncorrectable)
     End If
 End Sub
+

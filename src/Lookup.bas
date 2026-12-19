@@ -44,7 +44,7 @@ Public Function featureCount(ByVal jsonResult As Scripting.Dictionary) As Long
     ElseIf Not jsonResult.exists("features") Then
         featureCount = -1
     Else
-        featureCount = jsonResult.Item("features").count
+        featureCount = jsonResult.item("features").count
     End If
 End Function
 
@@ -107,29 +107,29 @@ Public Function gburgQuery(ByVal fullAddress As String) As Address
     If featureCount(jsonResult) > 0 Then
         ' Since searching on Full_Address, expect only one feature to be returned
         Dim gburgAddress As Scripting.Dictionary
-        Set gburgAddress = jsonResult.Item("features").Item(1).Item("attributes")
+        Set gburgAddress = jsonResult.item("features").item(1).item("attributes")
         
-        validatedAddress.setAddressField addressKey.streetNum, gburgAddress.Item("Address_Number")
+        validatedAddress.setAddressField addressKey.streetNum, gburgAddress.item("Address_Number")
         
-        If gburgAddress.Item("Road_Prefix_Dir") <> vbNullString Then
+        If gburgAddress.item("Road_Prefix_Dir") <> vbNullString Then
             validatedAddress.setAddressField addressKey.PrefixedStreetname, _
-                                             gburgAddress.Item("Road_Prefix_Dir") & " " & _
-                                             gburgAddress.Item("Road_Name")
+                                             gburgAddress.item("Road_Prefix_Dir") & " " & _
+                                             gburgAddress.item("Road_Name")
         Else
             validatedAddress.setAddressField addressKey.PrefixedStreetname, _
-                                             gburgAddress.Item("Road_Name")
+                                             gburgAddress.item("Road_Name")
         End If
         
-        validatedAddress.setAddressField addressKey.StreetType, gburgAddress.Item("Road_Type")
-        validatedAddress.setAddressField addressKey.Postfix, gburgAddress.Item("Road_Post_Dir")
-        validatedAddress.setAddressField addressKey.unitType, gburgAddress.Item("Unit_Type")
-        validatedAddress.setAddressField addressKey.unitNum, gburgAddress.Item("Unit_Number")
-        validatedAddress.setAddressField addressKey.zip, gburgAddress.Item("Zip_Code")
+        validatedAddress.setAddressField addressKey.streetType, gburgAddress.item("Road_Type")
+        validatedAddress.setAddressField addressKey.Postfix, gburgAddress.item("Road_Post_Dir")
+        validatedAddress.setAddressField addressKey.unitType, gburgAddress.item("Unit_Type")
+        validatedAddress.setAddressField addressKey.unitNum, gburgAddress.item("Unit_Number")
+        validatedAddress.setAddressField addressKey.zip, gburgAddress.item("Zip_Code")
         
         validatedAddress.setAddressField addressKey.streetAddress, _
                                          validatedAddress.getAddressField(addressKey.streetNum) & " " & _
                                          validatedAddress.getAddressField(addressKey.PrefixedStreetname) & " " & _
-                                         validatedAddress.getAddressField(addressKey.StreetType)
+                                         validatedAddress.getAddressField(addressKey.streetType)
         If validatedAddress.getAddressField(addressKey.Postfix) <> vbNullString Then
             validatedAddress.setAddressField addressKey.streetAddress, _
                                              validatedAddress.getAddressField(addressKey.streetAddress) & " " & _
@@ -205,9 +205,9 @@ Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) 
     ' E.g. 600 s frederik dr at 100, gburg, md, 20877, usa: Google components keeps "at 100" instead of Ste 100
     ' see https://issuetracker.google.com/issues/325302835
 
-    If jsonResult.Item("result").exists("uspsData") Then
+    If jsonResult.item("result").exists("uspsData") Then
         Dim uspsFullAddress As String
-        uspsFullAddress = jsonResult.Item("result").Item("uspsData").Item("standardizedAddress").Item("firstAddressLine")
+        uspsFullAddress = jsonResult.item("result").item("uspsData").item("standardizedAddress").item("firstAddressLine")
         
         Dim validPrimary As Boolean
         validPrimary = False
@@ -219,13 +219,13 @@ Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) 
         
         ' For DPV confirmation values, https://developers.google.com/maps/documentation/address-validation/handle-us-address
         ' Short circuiting does not exist in VBA
-        If jsonResult.Item("result").Item("uspsData").exists("dpvConfirmation") Then
-            Select Case jsonResult.Item("result").Item("uspsData").Item("dpvConfirmation")
+        If jsonResult.item("result").item("uspsData").exists("dpvConfirmation") Then
+            Select Case jsonResult.item("result").item("uspsData").item("dpvConfirmation")
                 Case "Y"
                     validatedAddress.setAddressField addressKey.Full, uspsFullAddress
                     validPrimary = True
                     
-                    If jsonResult.Item("result").Item("verdict").Item("validationGranularity") = "SUB_PREMISE" Then
+                    If jsonResult.item("result").item("verdict").item("validationGranularity") = "SUB_PREMISE" Then
                         validSecondary = True
                         secondaryReturned = True
                     End If
@@ -242,8 +242,8 @@ Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) 
         ' google "replaced" or "spellCorrected" is not always present
         '   i.e. "fredrick" doesn't show spellcorrected but "frederik" does
         
-        validatedAddress.setAddressField addressKey.zip, jsonResult.Item("result").Item("uspsData") _
-                                                         .Item("standardizedAddress").Item("zipCode")
+        validatedAddress.setAddressField addressKey.zip, jsonResult.item("result").item("uspsData") _
+                                                         .item("standardizedAddress").item("zipCode")
         
         ' TODO? If not dpv confirmed, Get list of street names from Gaithersburg, Autocorrect to closest street name
         
@@ -314,31 +314,31 @@ Public Function parseGoogleValidation(ByVal jsonResult As Scripting.Dictionary) 
         Dim route As String ' prefix + street name + type + postfix
 
         Dim component As Variant
-        For Each component In jsonResult.Item("result").Item("address").Item("addressComponents")
-            If component.Item("componentType") = "street_number" Then
-                streetNum = component.Item("componentName").Item("text")
-            ElseIf component.Item("componentType") = "route" Then
-                 route = component.Item("componentName").Item("text")
-            ElseIf component.Item("componentType") = "subpremise" Then
+        For Each component In jsonResult.item("result").item("address").item("addressComponents")
+            If component.item("componentType") = "street_number" Then
+                streetNum = component.item("componentName").item("text")
+            ElseIf component.item("componentType") = "route" Then
+                 route = component.item("componentName").item("text")
+            ElseIf component.item("componentType") = "subpremise" Then
                 validatedAddress.setAddressField addressKey.unitWithNum, _
-                                                 component.Item("componentName").Item("text")
-            ElseIf component.Item("componentType") = "postal_code" Then
+                                                 component.item("componentName").item("text")
+            ElseIf component.item("componentType") = "postal_code" Then
                 validatedAddress.setAddressField addressKey.zip, _
-                                                 component.Item("componentName").Item("text")
+                                                 component.item("componentName").item("text")
             End If
         Next component
 
         validatedAddress.setAddressField addressKey.streetAddress, streetNum & " " & route
     End If
 
-    validatedAddress.setGeoField geoKey.minLongitude, jsonResult.Item("result").Item("geocode") _
-                                                      .Item("bounds").Item("low").Item("longitude")
-    validatedAddress.setGeoField geoKey.maxLongitude, jsonResult.Item("result").Item("geocode") _
-                                                      .Item("bounds").Item("high").Item("longitude")
-    validatedAddress.setGeoField geoKey.minLatitude, jsonResult.Item("result").Item("geocode") _
-                                                     .Item("bounds").Item("low").Item("latitude")
-    validatedAddress.setGeoField geoKey.maxLatitude, jsonResult.Item("result").Item("geocode") _
-                                                     .Item("bounds").Item("high").Item("latitude")
+    validatedAddress.setGeoField geoKey.minLongitude, jsonResult.item("result").item("geocode") _
+                                                      .item("bounds").item("low").item("longitude")
+    validatedAddress.setGeoField geoKey.maxLongitude, jsonResult.item("result").item("geocode") _
+                                                      .item("bounds").item("high").item("longitude")
+    validatedAddress.setGeoField geoKey.minLatitude, jsonResult.item("result").item("geocode") _
+                                                     .item("bounds").item("low").item("latitude")
+    validatedAddress.setGeoField geoKey.maxLatitude, jsonResult.item("result").item("geocode") _
+                                                     .item("bounds").item("high").item("latitude")
     
     Set parseGoogleValidation = validatedAddress
     Exit Function

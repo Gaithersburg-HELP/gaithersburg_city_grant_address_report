@@ -1,0 +1,115 @@
+Attribute VB_Name = "TotalsUnitTest"
+'@TestModule
+'@Folder("City_Grant_Address_Report.test")
+Option Explicit
+
+Private Assert As Rubberduck.AssertClass
+
+'@ModuleInitialize
+Private Sub ModuleInitialize()
+    Set Assert = CreateObject("Rubberduck.AssertClass")
+End Sub
+
+'@TestInitialize
+Private Sub TestInitialize()
+    SheetUtilities.TestSetupCleanup
+End Sub
+
+'@TestCleanup
+Private Sub TestCleanup()
+    SheetUtilities.TestSetupCleanup
+End Sub
+
+'@TestMethod
+Public Sub TestTotalsUI()
+    On Error GoTo TestFail
+    
+    Dim cityNonRxTotals As TotalOutput
+    Set cityNonRxTotals = New TotalOutput
+    
+    cityNonRxTotals.title = "Gaithersburg HELP - City - Food Totals"
+    cityNonRxTotals.includedServices.addStr ("Food")
+    cityNonRxTotals.includedServices.addStr ("Food-Delivery")
+    cityNonRxTotals.excludedServices.addStr ("Baby Food - Cereal")
+    cityNonRxTotals.excludedServices.addStr ("Formula")
+    
+    Dim row As TotalOutputRow
+    Set row = New TotalOutputRow
+    row.title = "# of annually unique GB residents (# of unduplicated household members, uniques do NOT reset between quarters)"
+    row.q1 = 1
+    row.q2 = 2
+    row.q3 = 3
+    row.q4 = 4
+    row.annual = 10
+    cityNonRxTotals.totalRows.addRow row
+    
+    Set row = New TotalOutputRow
+    row.title = "# of annually unique GB households (# of unduplicated households, uniques do NOT reset between quarters)"
+    row.q1 = 4
+    row.q2 = 3
+    row.q3 = 2
+    row.q4 = 1
+    row.annual = 10
+    cityNonRxTotals.totalRows.addRow row
+    
+    Set row = New TotalOutputRow
+    row.title = "# of nonunique GB households (# of duplicated households)"
+    cityNonRxTotals.totalRows.addRow row
+    
+    Dim countyNonRxTotals As TotalOutput
+    Set countyNonRxTotals = New TotalOutput
+    
+    countyNonRxTotals.title = "Gaithersburg HELP - County - Food Totals"
+    countyNonRxTotals.includedServices.addStr ("Food")
+    countyNonRxTotals.includedServices.addStr ("food-delivery")
+    countyNonRxTotals.excludedServices.addStr ("Baby Food - Cereal")
+    countyNonRxTotals.excludedServices.addStr ("Formula")
+    
+    Set row = New TotalOutputRow
+    row.title = "Duplicated households (# of Guest IDs, incl. multiple visits and services)"
+    row.q1 = 5
+    row.q2 = 6
+    row.q3 = 7
+    row.q4 = 8
+    row.annual = 9
+    row.jul = 7
+    row.aug = 8
+    row.sep = 9
+    row.oct = 10
+    row.nov = 11
+    row.dec = 12
+    row.jan = 1
+    row.feb = 2
+    row.mar = 3
+    row.apr = 4
+    row.may = 5
+    row.jun = 6
+    countyNonRxTotals.totalRows.addRow row
+    
+    Set row = New TotalOutputRow
+    row.title = "1-person households: Duplicated (# of Guest IDs, incl. multiple visits and services, with one person households)"
+    row.q1 = 0
+    row.q3 = 0
+    row.annual = 0
+    row.jul = 0
+    row.sep = 0
+    row.nov = 0
+    row.jan = 0
+    row.mar = 0
+    row.may = 0
+    row.jun = 0
+    countyNonRxTotals.totalRows.addRow row
+    
+    Set row = New TotalOutputRow
+    row.title = "6+ person households: Duplicated (# of Guest IDs, incl. multiple visits and services, with one person households)"
+    countyNonRxTotals.totalRows.addRow row
+    
+    totals.writeTotals NonRxTotalsSheet, cityNonRxTotals
+    totals.writeTotals NonRxTotalsSheet, countyNonRxTotals
+        
+    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
+    
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub

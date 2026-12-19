@@ -7,7 +7,7 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = False
 Attribute VB_Exposed = False
-'@Folder("City_Grant_Address_Report.src")
+'@Folder "City_Grant_Address_Report.src.tuple"
 '@IgnoreModule ProcedureNotUsed
 'ProcedureNotUsed is Rubberduck bug
 Option Explicit
@@ -30,7 +30,7 @@ Public Property Get exists(ByVal id As String) As Boolean
 End Property
 
 Public Property Get tuple(ByVal id As String) As tuple
-    Set tuple = tupleDict.Item(id)
+    Set tuple = tupleDict.item(id)
 End Property
 
 Public Property Get length() As Long
@@ -40,7 +40,7 @@ End Property
 Public Sub add(ByVal tup As tuple)
     If exists(tup.id) Then
         Dim tup2 As tuple
-        Set tup2 = tupleDict.Item(tup.id)
+        Set tup2 = tupleDict.item(tup.id)
         tup2.merge tup
     Else
         tupleDict.add tup.id, tup
