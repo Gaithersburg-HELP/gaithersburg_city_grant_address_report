@@ -29,6 +29,7 @@ Public oct As Long
 Public nov As Long
 Public dec As Long
 
+Public services As String
 Public organization As String
 Public streetNo As String
 Public streetName As String
@@ -43,21 +44,21 @@ Public numAdults As Long
 Public numChildren As Long
 
 Private Sub Class_Initialize()
-    q1 = -1
-    q2 = -1
-    q3 = -1
-    q4 = -1
-    annual = -1
-    jan = -1
-    feb = -1
-    mar = -1
-    apr = -1
-    may = -1
-    jun = -1
-    jul = -1
-    aug = -1
-    sep = -1
-    oct = -1
-    nov = -1
-    dec = -1
+    q1 = getDefaultLongVal()
+    q2 = getDefaultLongVal()
+    q3 = getDefaultLongVal()
+    q4 = getDefaultLongVal()
+    annual = getDefaultLongVal()
+    jan = getDefaultLongVal()
+    feb = getDefaultLongVal()
+    mar = getDefaultLongVal()
+    apr = getDefaultLongVal()
+    may = getDefaultLongVal()
+    jun = getDefaultLongVal()
+    jul = getDefaultLongVal()
+    aug = getDefaultLongVal()
+    sep = getDefaultLongVal()
+    oct = getDefaultLongVal()
+    nov = getDefaultLongVal()
+    dec = getDefaultLongVal()
 End Sub

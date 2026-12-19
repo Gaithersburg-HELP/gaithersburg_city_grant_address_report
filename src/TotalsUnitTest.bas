@@ -101,12 +101,14 @@ Public Sub TestTotalsUI()
     countyNonRxTotals.totalRows.addRow row
     
     Set row = New TotalOutputRow
-    row.title = "6+ person households: Duplicated (# of Guest IDs, incl. multiple visits and services, with one person households)"
+    row.title = "6+ person households: Duplicated (# of Guest IDs, incl. multiple visits and services, with six person households)"
     countyNonRxTotals.totalRows.addRow row
     
+    MacroEntry NonRxTotalsSheet
     totals.writeTotals NonRxTotalsSheet, cityNonRxTotals
     totals.writeTotals NonRxTotalsSheet, countyNonRxTotals
-        
+    MacroExit NonRxTotalsSheet
+    
     CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
     
     Exit Sub

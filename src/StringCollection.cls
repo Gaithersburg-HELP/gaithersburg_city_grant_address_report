@@ -20,6 +20,15 @@ Public Sub addStr(ByVal str As String)
     pStrings.add (str)
 End Sub
 
-Public Property Get strings() As Collection
-    Set strings = cloneCollection(pStrings)
-End Property
+Public Function buildList() As String
+    Dim str As Variant
+    Dim list As String
+    For Each str In pStrings
+        If list = vbNullString Then
+            list = CStr(str)
+        Else
+            list = list & ", " & CStr(str)
+        End If
+    Next
+    buildList = list
+End Function

@@ -7,6 +7,10 @@ Public Sub setClipboardToBlankLine()
     PasteRecordsSheet.Cells.item(1, 4).Copy
 End Sub
 
+Public Function getDefaultLongVal() As Long
+    getDefaultLongVal = -1
+End Function
+
 '@Description("Does NOT clone object items")
 Public Function cloneCollection(ByVal col As Collection) As Collection
     Dim result As Collection
