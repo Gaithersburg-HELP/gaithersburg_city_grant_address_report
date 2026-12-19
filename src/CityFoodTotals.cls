@@ -18,5 +18,7 @@ Public Sub Total_count(ByVal tup As tuple, ByVal addrs As Tuples)
 End Sub
 
 Public Function Total_getOutput() As TotalOutput
-
+    Dim output As TotalOutput
+    Set output = New TotalOutput
+    Set Total_getOutput = output
 End Function

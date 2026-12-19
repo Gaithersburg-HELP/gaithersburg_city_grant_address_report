@@ -20,6 +20,10 @@ Public Sub addRow(ByVal row As TotalOutputRow)
     pRows.add row
 End Sub
 
+Public Function row(ByVal i As Long) As TotalOutputRow
+    Set row = pRows.item(i)
+End Function
+
 Public Property Get rows() As Collection
-    Set rows = cloneCollection(pRows)
+    Set rows = pRows
 End Property

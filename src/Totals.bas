@@ -16,6 +16,10 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
         'total.count()
     Next
     
+    For Each total In totals
+        outputCol.add total.getOutput()
+    Next
+    
     Set computeNonRxTotals = outputCol
 End Function
 

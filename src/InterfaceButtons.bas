@@ -2,7 +2,7 @@ Attribute VB_Name = "InterfaceButtons"
 '@Folder "City_Grant_Address_Report.src"
 Option Explicit
 
-' Returns false if user has a filter enabled
+'@Description("Destroys any selection for copying/cutting - must be called before copying data from another sheet. Returns false if user has a filter enabled")
 Public Function MacroEntry(ByVal wsheetToReturn As Worksheet) As Boolean
     
     Dim i As Long
@@ -47,15 +47,15 @@ Public Sub MacroExit(ByVal wsheetToReturn As Worksheet)
 End Sub
 
 Public Sub PasteRecords(ByVal sheet As Worksheet)
-    ' NOTE not using MacroEntry here, it disables PasteSpecial for some reason
-    ' Using Allow Edit Ranges
-    
+    ' Cannot call MacroEntry since that would destroy the selection for copying
     sheet.Activate
+    sheet.Unprotect
     Application.ScreenUpdating = False
 
     getBlankRow(sheet.Name).Cells.item(1, getDataStartCol()).PasteSpecial Paste:=xlPasteValues
     
     sheet.Cells.item(1, 1).Select
+    sheet.Protect
     Application.ScreenUpdating = True
 End Sub
 

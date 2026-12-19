@@ -41,7 +41,10 @@ Private Sub TestCleanup()
     SheetUtilities.TestSetupCleanup
 End Sub
 
-Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String)
+Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal pasteArg As Variant)
+    ' Must be called before copying
+    MacroEntry PasteRecordsSheet
+    
     Dim bookToCopy As Workbook
     Set bookToCopy = Workbooks.Open(csvPath)
     Dim rngToCopy As Range
@@ -52,15 +55,19 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String)
     rngToCopy.Copy
     
     ThisWorkbook.Activate
-    Application.Run (pasteFn)
+    If IsMissing(pasteArg) Then
+        Application.Run pasteFn
+    Else
+        Application.Run pasteFn, pasteArg
+    End If
     
     setClipboardToBlankLine
     
     bookToCopy.Close
 End Sub
 
-Private Sub PasteIntoAddrs()
-    PasteRecords AutocorrectAddrsSheet
+Public Sub PasteByMacro(ByVal csvPath As String, ByVal wsheet As Worksheet)
+    PasteTestRecords csvPath, "PasteRecords", wsheet
 End Sub
 
 Public Sub PasteByUserAddrsTestRecords(ByVal csvPath As String)

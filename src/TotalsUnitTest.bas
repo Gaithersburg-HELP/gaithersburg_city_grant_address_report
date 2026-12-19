@@ -115,3 +115,61 @@ Public Sub TestTotalsUI()
 TestFail:
     OutputTestFail Assert
 End Sub
+
+'@TestMethod
+Public Sub testTotals_1()
+    On Error GoTo TestFail
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_1.csv", PasteRecordsSheet
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_1_Addrs.csv", AutocorrectAddrsSheet
+    
+    Dim addrs As Tuples
+    Set addrs = addresses.loadAddresses()
+    
+    Dim col As Collection
+    Set col = New Collection
+    totals.addTotalToCol "CityFoodTotals", col
+    
+    Dim outputCol As Collection
+    Set outputCol = totals.computeNonRxTotals(col, addrs)
+    
+    Dim output As TotalOutput
+    Set output = outputCol.item(1)
+    
+    Assert.AreEqual "Gaithersburg HELP - City - Food Totals", output.title, "Title incorrect"
+    Assert.AreEqual "Food, Food-Delivery", output.includedServices.buildList(), "Included services incorrect"
+    Assert.AreEqual "Rx Asst", output.excludedServices.buildList(), "Excluded services incorrect"
+    Assert.AreEqual "# of annually unique GB residents (# of unduplicated household members, uniques do NOT reset between quarters)", output.totalRows.row(1).title, "Title incorrect"
+    Assert.AreEqual 8, output.totalRows.row(1).q1, "Q1 incorrect"
+    Assert.AreEqual 10, output.totalRows.row(1).q2, "Q2 incorrect"
+    Assert.AreEqual 16, output.totalRows.row(1).q3, "Q3 incorrect"
+    Assert.AreEqual 23, output.totalRows.row(1).q4, "Q4 incorrect"
+    Assert.AreEqual 57, output.totalRows.row(1).annual, "Annual incorrect"
+    Assert.AreEqual "# of annually unique GB households (# of unduplicated households, uniques do NOT reset between quarters)", output.totalRows.row(2).title, "Title incorrect"
+    Assert.AreEqual 1, output.totalRows.row(2).q1, "Q1 incorrect"
+    Assert.AreEqual 2, output.totalRows.row(2).q2, "Q2 incorrect"
+    Assert.AreEqual 5, output.totalRows.row(2).q3, "Q3 incorrect"
+    Assert.AreEqual 4, output.totalRows.row(2).q4, "Q4 incorrect"
+    Assert.AreEqual 12, output.totalRows.row(2).annual, "Annual incorrect"
+    Assert.AreEqual "# of nonunique GB households (# of duplicated households)", output.totalRows.row(3).title, "Title incorrect"
+    Assert.AreEqual 2, output.totalRows.row(3).q1, "Q1 incorrect"
+    Assert.AreEqual 2, output.totalRows.row(3).q2, "Q2 incorrect"
+    Assert.AreEqual 7, output.totalRows.row(3).q3, "Q3 incorrect"
+    Assert.AreEqual 4, output.totalRows.row(3).q4, "Q4 incorrect"
+    Assert.AreEqual 15, output.totalRows.row(3).annual, "Annual incorrect"
+    Assert.AreEqual "Total GB + Non-GB pounds of food (8*# of duplicated households, residents + non-residents) ", output.totalRows.row(3).title, "Title incorrect"
+    Assert.AreEqual 192, output.totalRows.row(3).q1, "Q1 incorrect"
+    
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub
+
+'@TestMethod
+Public Sub testTotals_2()
+    On Error GoTo TestFail
+    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
+    
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub
