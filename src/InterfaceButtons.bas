@@ -46,13 +46,20 @@ Public Sub MacroExit(ByVal wsheetToReturn As Worksheet)
     AutocorrectAddrsSheet.macroIsRunning = False
 End Sub
 
-Public Sub PasteRecords(ByVal sheet As Worksheet)
+Public Sub PasteRecords(ByVal sheet As Worksheet, Optional ByVal skipError As Boolean = True)
     ' Cannot call MacroEntry since that would destroy the selection for copying
     sheet.Activate
     sheet.Unprotect
     Application.ScreenUpdating = False
 
-    getBlankRow(sheet.Name).Cells.item(1, getDataStartCol()).PasteSpecial Paste:=xlPasteValues
+    Dim startCol As Long
+    If skipError Then
+        startCol = getDataStartCol()
+    Else
+        startCol = 1
+    End If
+
+    getBlankRow(sheet.Name).Cells.item(1, startCol).PasteSpecial Paste:=xlPasteValues
     
     sheet.Cells.item(1, 1).Select
     sheet.Protect

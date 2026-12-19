@@ -3,19 +3,39 @@ Attribute VB_Name = "Totals"
 Option Explicit
 
 '@Description("Takes a ordered collection of Totals objects, calls count() on each on NonRx records, returns a collection of TotalOutputs in the same order")
-Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses As Tuples) As Collection
+Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses As AddressTuples) As Collection
+    SortRecord PasteRecordsSheet
+    
+    Dim recordRng As Range
+    Set recordRng = getDataRng(PasteRecordsSheet)
+    
+    Dim i As Long
+    i = 1
+    Do While i <= recordRng.rows.count - 1
+        Dim total As total
+        Dim record As NonRxTuple
+        Set record = New NonRxTuple
+        
+        record.errors = recordRng.Cells(i, 1).Value
+        record.visitDate = CDate(recordRng.Cells(i, 2).Value)
+        record.service = recordRng.Cells(i, 3).Value
+        record.Tuple_ID = recordRng.Cells(i, getRecordIDCol()).Value
+        record.firstName = recordRng.Cells(i, 5).Value
+        record.lastName = recordRng.Cells(i, 6).Value
+        record.householdTotal = recordRng.Cells(i, 12).Value
+        record.zeroToOneTotal = recordRng.Cells(i, 13).Value
+        record.oneToSeventeenTotal = recordRng.Cells(i, 14).Value
+        record.eighteenPlusTotal = recordRng.Cells(i, 15).Value
+        
+        For Each total In totals
+            total.count record, addresses
+        Next
+        i = i + 1
+    Loop
+    
     Dim outputCol As Collection
     Set outputCol = New Collection
-    Dim rows As TotalOutputRows
-    Set rows = New TotalOutputRows
-    Dim row As TotalOutputRow
-    Set row = New TotalOutputRow
-    
-    Dim total As total
-    For Each total In totals
-        'total.count()
-    Next
-    
+
     For Each total In totals
         outputCol.add total.getOutput()
     Next
@@ -63,7 +83,7 @@ Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
     End Select
 End Sub
 
-Public Sub computeAndWriteNonRxTotals(Optional ByVal addresses As Tuples)
+Public Sub computeAndWriteNonRxTotals(Optional ByVal addresses As AddressTuples)
     If addresses Is Nothing Then
         addresses = loadAddresses()
     End If

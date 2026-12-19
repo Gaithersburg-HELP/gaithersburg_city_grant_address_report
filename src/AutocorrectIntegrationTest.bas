@@ -41,7 +41,7 @@ Private Sub TestCleanup()
     SheetUtilities.TestSetupCleanup
 End Sub
 
-Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal pasteArg As Variant)
+Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal wsheet As Worksheet, Optional ByVal skipError As Boolean)
     ' Must be called before copying
     MacroEntry PasteRecordsSheet
     
@@ -55,10 +55,10 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, O
     rngToCopy.Copy
     
     ThisWorkbook.Activate
-    If IsMissing(pasteArg) Then
+    If IsMissing(wsheet) Then
         Application.Run pasteFn
     Else
-        Application.Run pasteFn, pasteArg
+        Application.Run pasteFn, wsheet, skipError
     End If
     
     setClipboardToBlankLine
@@ -66,8 +66,8 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, O
     bookToCopy.Close
 End Sub
 
-Public Sub PasteByMacro(ByVal csvPath As String, ByVal wsheet As Worksheet)
-    PasteTestRecords csvPath, "PasteRecords", wsheet
+Public Sub PasteByMacro(ByVal csvPath As String, ByVal wsheet As Worksheet, Optional ByVal skipError As Boolean = True)
+    PasteTestRecords csvPath, "PasteRecords", wsheet, skipError
 End Sub
 
 Public Sub PasteByUserAddrsTestRecords(ByVal csvPath As String)

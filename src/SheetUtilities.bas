@@ -122,8 +122,9 @@ Public Function getVisitDateCol() As Long
     getVisitDateCol = 2
 End Function
 
+'@Description("Always adds one blank row to data range below headers")
 Public Function getDataRng(ByVal wsheet As Worksheet) As Range
-    Set getDataRng = wsheet.UsedRange.Offset(2)
+    Set getDataRng = wsheet.UsedRange.Offset(2).Resize(wsheet.UsedRange.rows.count - 1)
 End Function
 
 Public Sub ProtectSheet(ByVal wsheet As Worksheet)
@@ -210,7 +211,7 @@ Public Sub SortAddresses()
     rngWithSortCol.Columns.item(rngWithSortCol.Columns.count).EntireColumn.Clear
 End Sub
 
-Private Sub SortRecord(ByVal wsheet As Worksheet)
+Public Sub SortRecord(ByVal wsheet As Worksheet)
     Dim rng As Range
     Set rng = getDataRng(wsheet)
     
@@ -238,6 +239,10 @@ End Function
 
 Public Function getReportAptNoCol() As Long
     getReportAptNoCol = 6
+End Function
+
+Public Function getRecordIDCol() As Long
+    getRecordIDCol = 4
 End Function
 
 Public Function getDataStartCol() As Long

@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
-Public Sub count(ByVal tup As tuple, ByVal addrs As Tuples)
+Public Sub count(ByVal tup As tuple, ByVal addrs As AddressTuples)
 End Sub
 
 Public Function getOutput() As TotalOutput

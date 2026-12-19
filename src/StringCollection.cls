@@ -16,6 +16,13 @@ Private Sub Class_Initialize()
     Set pStrings = New Collection
 End Sub
 
+Public Sub addArr(ByVal arr As Variant)
+    Dim str As Variant
+    For Each str In arr
+        addStr CStr(str)
+    Next
+End Sub
+
 Public Sub addStr(ByVal str As String)
     pStrings.add (str)
 End Sub

@@ -62,3 +62,11 @@ Private Sub Class_Initialize()
     nov = getDefaultLongVal()
     dec = getDefaultLongVal()
 End Sub
+
+Public Sub addQuarterlyTotal(ByVal total As QuarterlyTotal)
+    q1 = total.qTotal(one)
+    q2 = total.qTotal(two)
+    q3 = total.qTotal(three)
+    q4 = total.qTotal(four)
+    annual = q1 + q2 + q3 + q4
+End Sub

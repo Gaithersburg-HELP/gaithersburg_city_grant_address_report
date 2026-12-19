@@ -12,7 +12,7 @@ Option Explicit
 
 Implements total
 
-Public Sub Total_count(ByVal tup As tuple, ByVal addrs As Tuples)
+Public Sub Total_count(ByVal tup As tuple, ByVal addrs As AddressTuples)
 End Sub
 
 Public Function Total_getOutput() As TotalOutput

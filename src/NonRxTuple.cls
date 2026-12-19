@@ -13,6 +13,15 @@ Option Explicit
 Implements tuple
 
 Private pID As String
+Public errors As String
+Public visitDate As Date
+Public service As String
+Public firstName As String
+Public lastName As String
+Public householdTotal As Long
+Public zeroToOneTotal As Long
+Public oneToSeventeenTotal As Long
+Public eighteenPlusTotal As Long
 
 Public Property Get Tuple_ID() As String
     Tuple_ID = pID
@@ -21,7 +30,3 @@ End Property
 Public Property Let Tuple_ID(ByVal id As String)
     pID = id
 End Property
-
-Public Sub Tuple_Merge(ByVal tup As tuple)
-
-End Sub

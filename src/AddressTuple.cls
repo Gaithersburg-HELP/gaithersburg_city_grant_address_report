@@ -403,7 +403,7 @@ Public Property Let RawZip(ByVal str As String)
     pRawZip = str
 End Property
 
-Public Sub Tuple_Merge(ByVal tup As tuple)
+Public Sub merge(ByVal tup As tuple)
     Dim addressTup As AddressTuple
     Set addressTup = tup
 

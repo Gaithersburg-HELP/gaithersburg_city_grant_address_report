@@ -25,9 +25,9 @@ Private Function loadAddrFromAddrsSheet(ByVal row As Long) As AddressTuple
     Set loadAddrFromAddrsSheet = addr
 End Function
 
-Public Function loadAddresses() As Tuples
-    Dim addresses As Tuples
-    Set addresses = New Tuples
+Public Function loadAddresses() As AddressTuples
+    Dim addresses As AddressTuples
+    Set addresses = New AddressTuples
     
     Dim addressRange As Range
     Set addressRange = getDataRng(AutocorrectAddrsSheet)
@@ -44,7 +44,7 @@ Public Function loadAddresses() As Tuples
     
     Dim i As Long
     i = 1
-    Do While i <= addressRange.rows.count
+    Do While i <= addressRange.rows.count - 1
         Dim Address As AddressTuple
         Set Address = loadAddrFromAddrsSheet(i)
         
@@ -66,7 +66,7 @@ Private Function loadAddrFromPastedSheet(ByVal row As Long) As AddressTuple
     Dim addr As AddressTuple
     Set addr = New AddressTuple
     
-    addr.Tuple_ID = addrRng.Cells(row, 4).Value
+    addr.Tuple_ID = addrRng.Cells(row, getRecordIDCol()).Value
     addr.RawAddress = addrRng.Cells(row, 7).Value
     addr.RawUnitWithNum = addrRng.Cells(row, 8).Value
     addr.RawCity = addrRng.Cells(row, 9).Value
@@ -221,7 +221,7 @@ Public Sub addAddresses()
     
     Application.StatusBar = "Loading addresses"
         
-    Dim addresses As Tuples
+    Dim addresses As AddressTuples
     Set addresses = loadAddresses()
     
     ' Sort by ascending visit date so later addresses override older ones
@@ -234,7 +234,7 @@ Public Sub addAddresses()
     i = 1
     Dim addrToAdd As AddressTuple
     Dim tup As tuple
-    Do While i < pastedRng.rows.count
+    Do While i <= pastedRng.rows.count - 1
         Set addrToAdd = loadAddrFromPastedSheet(i)
         Set tup = addrToAdd
         
@@ -251,7 +251,7 @@ Public Sub addAddresses()
     Application.StatusBar = appStatus
 End Sub
 
-Public Sub validateAndTotalAddresses(Optional ByVal addresses As Tuples = Nothing)
+Public Sub validateAndTotalAddresses(Optional ByVal addresses As AddressTuples = Nothing)
     Dim appStatus As Variant
     If Application.StatusBar = False Then appStatus = False Else appStatus = Application.StatusBar
         

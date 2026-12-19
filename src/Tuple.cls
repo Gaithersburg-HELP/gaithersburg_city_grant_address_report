@@ -11,6 +11,3 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Public id As String
-
-Public Sub merge(ByVal tup As tuple)
-End Sub

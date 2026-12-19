@@ -19,16 +19,16 @@ Public Enum q
     four = 3
 End Enum
 
-Public Sub increment(ByVal visitDate As Date)
+Public Sub increment(ByVal visitDate As Date, Optional ByVal addVal As Long = 1)
     Select Case Month(visitDate)
         Case 7 To 9
-            pQuarterlyTotals(0) = pQuarterlyTotals(0) + 1
+            pQuarterlyTotals(0) = pQuarterlyTotals(0) + addVal
         Case 10 To 12
-            pQuarterlyTotals(1) = pQuarterlyTotals(1) + 1
+            pQuarterlyTotals(1) = pQuarterlyTotals(1) + addVal
         Case 1 To 3
-            pQuarterlyTotals(2) = pQuarterlyTotals(2) + 1
+            pQuarterlyTotals(2) = pQuarterlyTotals(2) + addVal
         Case 4 To 6
-            pQuarterlyTotals(3) = pQuarterlyTotals(3) + 1
+            pQuarterlyTotals(3) = pQuarterlyTotals(3) + addVal
     End Select
 End Sub
 
