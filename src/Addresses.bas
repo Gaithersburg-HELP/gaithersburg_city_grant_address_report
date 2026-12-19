@@ -25,7 +25,7 @@ Private Function loadAddrFromAddrsSheet(ByVal row As Long) As AddressTuple
     Set loadAddrFromAddrsSheet = addr
 End Function
 
-Private Function loadAddresses() As Tuples
+Public Function loadAddresses() As Tuples
     Dim addresses As Tuples
     Set addresses = New Tuples
     
@@ -307,7 +307,7 @@ ValidationError:
     
     SortAddresses
     
-    totals.computeAndWriteNonRxTotals
+    totals.computeAndWriteNonRxTotals addresses
     
     Application.StatusBar = appStatus
 End Sub

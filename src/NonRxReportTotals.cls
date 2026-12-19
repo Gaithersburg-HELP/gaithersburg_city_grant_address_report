@@ -16,5 +16,5 @@ Public Sub Total_count(ByVal tup As tuple, ByVal addrs As Tuples)
 End Sub
 
 Public Function Total_getOutput() As TotalOutput
-
+    'isReport = true
 End Function

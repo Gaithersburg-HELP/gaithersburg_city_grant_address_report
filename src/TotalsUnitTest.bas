@@ -105,8 +105,8 @@ Public Sub TestTotalsUI()
     countyNonRxTotals.totalRows.addRow row
     
     MacroEntry NonRxTotalsSheet
-    totals.writeTotals NonRxTotalsSheet, cityNonRxTotals
-    totals.writeTotals NonRxTotalsSheet, countyNonRxTotals
+    cityNonRxTotals.writeOutput
+    countyNonRxTotals.writeOutput
     MacroExit NonRxTotalsSheet
     
     CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
