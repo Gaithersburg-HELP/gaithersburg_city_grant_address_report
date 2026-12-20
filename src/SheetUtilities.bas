@@ -268,3 +268,24 @@ Public Sub SortReports()
     SortReport NonRxReportSheet
     SortReport RxReportSheet
 End Sub
+
+Public Function sortArr(ByRef arr As Variant) As Variant()
+    Dim sorted() As Variant
+    sorted = arr
+
+    ' Bubble sort
+    Dim i As Long
+    Dim j As Long
+    Dim temp As Variant
+    For i = LBound(sorted) To UBound(sorted) - 1
+        For j = i + 1 To UBound(sorted)
+            If sorted(i) > sorted(j) Then
+                temp = sorted(i)
+                sorted(i) = sorted(j)
+                sorted(j) = temp
+            End If
+        Next j
+    Next i
+
+    sortArr = sorted
+End Function

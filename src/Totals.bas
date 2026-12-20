@@ -4,6 +4,9 @@ Option Explicit
 
 '@Description("Takes a ordered collection of Totals objects, calls count() on each on NonRx records, returns a collection of TotalOutputs in the same order")
 Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses As AddressTuples) As Collection
+    Dim appStatus As Variant
+    If Application.StatusBar = False Then appStatus = False Else appStatus = Application.StatusBar
+    
     SortRecord PasteRecordsSheet
     
     Dim recordRng As Range
@@ -30,7 +33,10 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
         For Each total In totals
             total.count record, addresses
         Next
+        
+        Application.StatusBar = "Totaling record " & i & " of " & recordRng.rows.count
         i = i + 1
+        DoEvents
     Loop
     
     Dim outputCol As Collection
@@ -41,6 +47,7 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
     Next
     
     Set computeNonRxTotals = outputCol
+    Application.StatusBar = appStatus
 End Function
 
 Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
@@ -64,9 +71,6 @@ Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
             col.add totals
         Case "CitySenecaPantryTotals"
             Set totals = New CitySenecaPantryTotals
-            col.add totals
-        Case "CityVisitTotals"
-            Set totals = New CityVisitTotals
             col.add totals
         Case "CountyFoodTotals"
             Set totals = New CountyFoodTotals

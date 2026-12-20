@@ -63,6 +63,14 @@ Private Sub Class_Initialize()
     dec = getDefaultLongVal()
 End Sub
 
+Private Function subDefaultForZero(ByVal num As Long)
+    If num = 0 Then
+        subDefaultForZero = getDefaultLongVal()
+    Else
+        subDefaultForZero = num
+    End If
+End Function
+
 Public Sub addQuarterlyTotal(ByVal total As QuarterlyTotal)
     q1 = total.qTotal(one)
     q2 = total.qTotal(two)
@@ -70,3 +78,19 @@ Public Sub addQuarterlyTotal(ByVal total As QuarterlyTotal)
     q4 = total.qTotal(four)
     annual = q1 + q2 + q3 + q4
 End Sub
+
+Public Sub addMonthlyTotal(ByVal total As MonthlyTotal)
+    jan = subDefaultForZero(total.mTotal(m.jan))
+    feb = subDefaultForZero(total.mTotal(m.feb))
+    mar = subDefaultForZero(total.mTotal(m.mar))
+    apr = subDefaultForZero(total.mTotal(m.apr))
+    may = subDefaultForZero(total.mTotal(m.may))
+    jun = subDefaultForZero(total.mTotal(m.jun))
+    jul = subDefaultForZero(total.mTotal(m.jul))
+    aug = subDefaultForZero(total.mTotal(m.aug))
+    sep = subDefaultForZero(total.mTotal(m.sep))
+    oct = subDefaultForZero(total.mTotal(m.oct))
+    nov = subDefaultForZero(total.mTotal(m.nov))
+    dec = subDefaultForZero(total.mTotal(m.dec))
+End Sub
+

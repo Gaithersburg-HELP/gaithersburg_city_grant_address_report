@@ -400,7 +400,7 @@ Public Property Get RawZip() As String
 End Property
 
 Public Property Let RawZip(ByVal str As String)
-    pRawZip = str
+    pRawZip = Left$(Trim(str), 5)
 End Property
 
 Public Sub merge(ByVal tup As tuple)
@@ -459,4 +459,12 @@ Public Sub verifyIsCorrectable()
         SetInCity (InCityCode.Uncorrectable)
     End If
 End Sub
+
+Public Property Get zipcode() As String
+    If ValidZipcode <> vbNullString Then
+        zipcode = ValidZipcode
+    Else
+        zipcode = RawZip
+    End If
+End Property
 

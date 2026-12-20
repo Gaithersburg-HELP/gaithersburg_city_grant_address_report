@@ -13,20 +13,18 @@ Gaithersburg HELP - County - Food Totals,,,,,,,,,,,,,,,,,
 Services excluded: Rx Asst,,,,,,,,,,,,,,,,,
 All sizes - Duplicated households (# of guest IDs including multiple visits and services),,,,,,4,,1,1,1,1,2,4,4,3,2,1
 "1-person size - Duplicated households (# of guest IDs with household size of 1, including multiple visits and services)",,,,,,,,,,,1,1,,,,,
-"2-person size - Duplicated households (# of guest IDs with household size of 2, including multiple visits and services)",,,,,,,,,,,,,,,,,
+"2-person size - Duplicated households (# of guest IDs with household size of 2, including multiple visits and services)",,,,,,,,,,,,,,,1,,
 "3-person size - Duplicated households (# of guest IDs with household size of 3, including multiple visits and services)",,,,,,,,,,,,,2,3,1,,
-"4-person size - Duplicated households (# of guest IDs with household size of 4, including multiple visits and services)",,,,,,2,,,,,,,2,3,1,,
+"4-person size - Duplicated households (# of guest IDs with household size of 4, including multiple visits and services)",,,,,,2,,,,,,,,,,,
 "5-person size - Duplicated households (# of guest IDs with household size of 5, including multiple visits and services)",,,,,,1,,,,1,,,1,,,,1
-"6+ person size - Duplicated households (# of guest IDs with household size of 6+, including multiple visits and services)",,,,,,1,,1,1,,,1,1,,1,2,
--,,,,,,,,,,,,,,,,,
+"6+ person size - Duplicated households (# of guest IDs with household size of 6+, including multiple visits and services)",,,,,,1,,1,1,,,1,1,1,1,2,
 "Duplicated individuals (# of members in all households, including multiple visits and services)",,,,,,21,,8,9,5,1,7,17,15,11,12,5
 "Pounds of food given (8*Duplicated individuals, same as GB + Non-GB pounds of food)",,,,,,168,,64,72,40,8,56,136,120,88,96,40
 "Unduplicated individuals (# of household members, counted once per unique guest ID, uniques reset each month)",,,,,,21,,8,9,5,1,7,14,15,11,12,5
 "All zipcodes: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,4,,1,1,1,1,2,3,4,3,2,1
 "20850: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,,,,,,,,
 "20874: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,1,,,,,,,
-"20877: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,,,,1,,,2,4,3,2,2,1
+"20877: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,,,,1,,,2,3,3,2,2,1
 "20878: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,1,,,,,,,,,
 "20879: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,,,,,,1,,,1,1,,
 "20886: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,,,,,,,,
--,,,,,,,,,,,,,,,,,

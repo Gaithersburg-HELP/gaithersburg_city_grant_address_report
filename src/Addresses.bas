@@ -254,7 +254,7 @@ End Sub
 Public Sub validateAndTotalAddresses(Optional ByVal addresses As AddressTuples = Nothing)
     Dim appStatus As Variant
     If Application.StatusBar = False Then appStatus = False Else appStatus = Application.StatusBar
-        
+
     If addresses Is Nothing Then
         Set addresses = loadAddresses()
     End If

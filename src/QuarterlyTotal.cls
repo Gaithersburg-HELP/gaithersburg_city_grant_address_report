@@ -20,7 +20,7 @@ Public Enum q
 End Enum
 
 Public Sub increment(ByVal visitDate As Date, Optional ByVal addVal As Long = 1)
-    Select Case Month(visitDate)
+    Select Case month(visitDate)
         Case 7 To 9
             pQuarterlyTotals(0) = pQuarterlyTotals(0) + addVal
         Case 10 To 12
