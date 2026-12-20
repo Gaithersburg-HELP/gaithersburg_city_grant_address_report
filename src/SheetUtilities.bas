@@ -272,7 +272,7 @@ End Sub
 Public Function sortArr(ByRef arr As Variant) As Variant()
     Dim sorted() As Variant
     sorted = arr
-
+    
     ' Bubble sort
     Dim i As Long
     Dim j As Long
@@ -286,6 +286,38 @@ Public Function sortArr(ByRef arr As Variant) As Variant()
             End If
         Next j
     Next i
-
     sortArr = sorted
+End Function
+
+Public Function colToArray(ByVal col As Collection) As Variant()
+    Dim item As Variant
+    Dim arr() As Variant
+    ReDim arr(col.count - 1)
+    
+    Dim i As Long
+    For Each item In col
+        arr(i) = item
+        i = i + 1
+    Next
+    
+    colToArray = arr
+End Function
+
+Public Function arrayToCol(ByRef arr() As Variant) As Collection
+    Dim item As Variant
+    Dim col As Collection
+    Set col = New Collection
+    
+    For Each item In arr
+        col.add (item)
+    Next
+    
+    Set arrayToCol = col
+End Function
+
+
+Public Function sortCol(ByVal col As Collection) As Collection
+    Dim arr() As Variant
+    arr = sortArr(colToArray(col))
+    Set sortCol = arrayToCol(arr)
 End Function

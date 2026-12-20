@@ -148,9 +148,29 @@ TestFail:
 End Sub
 
 '@TestMethod
-Public Sub testTotals_2()
+Public Sub testNonRxReportTotals()
     On Error GoTo TestFail
-    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_6.csv", PasteRecordsSheet
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_6_Addrs.csv", AutocorrectAddrsSheet
+    
+    Dim addrs As AddressTuples
+    Set addrs = addresses.loadAddresses()
+    
+    Dim col As Collection
+    Set col = New Collection
+    totals.addTotalToCol "CountyFoodTotals", col
+    
+    Dim outputCol As Collection
+    Set outputCol = totals.computeNonRxTotals(col, addrs)
+    
+    MacroEntry NonRxReportSheet
+    Dim output As TotalOutput
+    For Each output In outputCol
+        output.writeOutput
+    Next
+    MacroExit NonRxReportSheet
+    
+    CompareSheetCSV Assert, NonRxReportSheet.Name, ThisWorkbook.path & "\testdata\Totals_6_NonRxReport.csv"
     
     Exit Sub
 TestFail:

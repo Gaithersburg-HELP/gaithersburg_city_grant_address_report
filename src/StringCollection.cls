@@ -30,6 +30,9 @@ End Sub
 Public Function buildList() As String
     Dim str As Variant
     Dim list As String
+    
+    Set pStrings = sortCol(pStrings)
+    
     For Each str In pStrings
         If list = vbNullString Then
             list = CStr(str)
