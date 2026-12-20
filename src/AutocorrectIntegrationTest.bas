@@ -41,7 +41,7 @@ Private Sub TestCleanup()
     SheetUtilities.TestSetupCleanup
 End Sub
 
-Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal wsheet As Worksheet, Optional ByVal skipError As Boolean)
+Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal wsheet As Variant, Optional ByVal skipError As Boolean)
     ' Must be called before copying
     MacroEntry PasteRecordsSheet
     

@@ -284,7 +284,7 @@ ValidationError:
     rng.ClearContents
     
     i = 1
-    Do While i < addresses.length
+    Do While i <= addresses.length
         Dim tup As AddressTuple
         Set addrTup = addresses.tuple(IDs(i - 1))
         rng.Cells(i, getErrorCol()).Value = addrTup.error

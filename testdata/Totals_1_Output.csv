@@ -1,0 +1,32 @@
+NonRx Totals,Q1 Jul-Sep,Q2 Oct-Dec,Q3 Jan-Mar,Q4 Apr-Jun,Annual,July,August,September,October,November,December,January,February,March,April,May,June
+-,,,,,,,,,,,,,,,,,
+Gaithersburg HELP - City - Food Totals,,,,,,,,,,,,,,,,,
+"Services included: Food, Food-Delivery",,,,,,,,,,,,,,,,,
+Services excluded: Rx Asst,,,,,,,,,,,,,,,,,
+"# of annually unique GB residents (# of unduplicated household members, uniques do NOT reset between quarters)",8,10,16,23,57,,,,,,,,,,,,
+"# of annually unique GB households (# of unduplicated households, uniques do NOT reset between quarters)",1,2,5,4,12,,,,,,,,,,,,
+# of nonunique GB households (# of duplicated households),2,2,7,4,15,,,,,,,,,,,,
+"Total GB + Non-GB pounds of food (8*# of duplicated household members, residents + non-residents)",232,120,312,224,888,,,,,,,,,,,,
+-,,,,,,,,,,,,,,,,,
+Gaithersburg HELP - County - Food Totals,,,,,,,,,,,,,,,,,
+"Services included: Food, Food-Delivery",,,,,,,,,,,,,,,,,
+Services excluded: Rx Asst,,,,,,,,,,,,,,,,,
+All sizes - Duplicated households (# of guest IDs including multiple visits and services),,,,,,4,,1,1,1,1,2,4,4,3,2,1
+"1-person size - Duplicated households (# of guest IDs with household size of 1, including multiple visits and services)",,,,,,,,,,,1,1,,,,,
+"2-person size - Duplicated households (# of guest IDs with household size of 2, including multiple visits and services)",,,,,,,,,,,,,,,,,
+"3-person size - Duplicated households (# of guest IDs with household size of 3, including multiple visits and services)",,,,,,,,,,,,,2,3,1,,
+"4-person size - Duplicated households (# of guest IDs with household size of 4, including multiple visits and services)",,,,,,2,,,,,,,2,3,1,,
+"5-person size - Duplicated households (# of guest IDs with household size of 5, including multiple visits and services)",,,,,,1,,,,1,,,1,,,,1
+"6+ person size - Duplicated households (# of guest IDs with household size of 6+, including multiple visits and services)",,,,,,1,,1,1,,,1,1,,1,2,
+-,,,,,,,,,,,,,,,,,
+"Duplicated individuals (# of members in all households, including multiple visits and services)",,,,,,21,,8,9,5,1,7,17,15,11,12,5
+"Pounds of food given (8*Duplicated individuals, same as GB + Non-GB pounds of food)",,,,,,168,,64,72,40,8,56,136,120,88,96,40
+"Unduplicated individuals (# of household members, counted once per unique guest ID, uniques reset each month)",,,,,,21,,8,9,5,1,7,14,15,11,12,5
+"All zipcodes: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,4,,1,1,1,1,2,3,4,3,2,1
+"20850: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,,,,,,,,
+"20874: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,1,,,,,,,
+"20877: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,,,,1,,,2,4,3,2,2,1
+"20878: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,1,,,,,,,,,
+"20879: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,,,,,,1,,,1,1,,
+"20886: Unduplicated households (# of households/unique guest IDs, uniques reset each month)",,,,,,1,,,,,,,,,,,
+-,,,,,,,,,,,,,,,,,
