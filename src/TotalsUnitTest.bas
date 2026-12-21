@@ -240,12 +240,12 @@ Public Sub testRxTotals()
     
     Dim col As Collection
     Set col = New Collection
-    totals.addTotalToCol "RxAsstTotals", col
     totals.addTotalToCol "RxMedTotals", col
     totals.addTotalToCol "RxExamTotals", col
     totals.addTotalToCol "RxGlassTotals", col
+    totals.addTotalToCol "RxAsstTotals", col
     totals.addTotalToCol "RxReportTotals", col
-    
+
     Dim outputCol As Collection
     Set outputCol = totals.computeRxTotals(col, addrs)
     
@@ -254,6 +254,7 @@ Public Sub testRxTotals()
     MacroExit RxTotalsSheet
     
     CompareSheetCSV Assert, RxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Rx_Output.csv"
+    CompareSheetCSV Assert, RxReportSheet.Name, ThisWorkbook.path & "\testdata\Totals_Rx_Report.csv"
     
     Exit Sub
 TestFail:

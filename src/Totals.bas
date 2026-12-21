@@ -2,6 +2,41 @@ Attribute VB_Name = "Totals"
 '@Folder "City_Grant_Address_Report.src.totals"
 Option Explicit
 
+' Medication names RxTuple gives to all glasses and all eye exams
+Public Const EYEGLASSES_RX As String = "Eyeglasses"
+Public Const EYE_EXAM_RX As String = "Eye exam"
+
+Public Function isEyeRx(ByVal medication As String) As Boolean
+    isEyeRx = (medication = EYEGLASSES_RX) Or (medication = EYE_EXAM_RX)
+End Function
+
+'@Description("True if Rx record's guest ID has a finished address (in city, not in city, or discarded) and the record has Rx data")
+Public Function isValidRxRecord(ByVal record As RxTuple, ByVal addrs As AddressTuples) As Boolean
+    If Not addrs.exists(record.Tuple_ID) Then Exit Function
+    Select Case addrs.Tuple(record.Tuple_ID).InCity
+        Case ValidInCity, ValidNotInCity, Uncorrectable, FailedAutocorrectNotInCity
+            isValidRxRecord = record.hasRx
+    End Select
+End Function
+
+'@Description("True if Rx record is valid and its guest ID's address is in the city")
+Public Function isGBRxRecord(ByVal record As RxTuple, ByVal addrs As AddressTuples) As Boolean
+    If Not isValidRxRecord(record, addrs) Then Exit Function
+    isGBRxRecord = (addrs.Tuple(record.Tuple_ID).InCity = ValidInCity)
+End Function
+
+'@Description("Adds medication names to a service list, eye exams and eyeglasses before medications")
+Public Sub addRxToServices(ByVal services As UniqueStringCol, ByVal medications As Scripting.Dictionary)
+    Dim medication As Variant
+    For Each medication In medications.Keys
+        If isEyeRx(CStr(medication)) Then
+            services.addPriorityStr CStr(medication)
+        Else
+            services.addStr CStr(medication)
+        End If
+    Next
+End Sub
+
 '@Description("Takes a ordered collection of Totals objects, calls count() on each on NonRx records, returns a collection of TotalOutputs in the same order")
 Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses As AddressTuples) As Collection
     Dim appStatus As Variant
@@ -15,7 +50,7 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
     Dim i As Long
     i = 1
     Do While i <= recordRng.rows.count - 1
-        Dim total As total
+        Dim Total As Total
         Dim record As NonRxTuple
         Set record = New NonRxTuple
         
@@ -30,8 +65,8 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
         record.oneToSeventeenTotal = recordRng.Cells(i, 14).Value
         record.eighteenPlusTotal = recordRng.Cells(i, 15).Value
         
-        For Each total In totals
-            total.count record, addresses
+        For Each Total In totals
+            Total.count record, addresses
         Next
         
         Application.StatusBar = "Totaling record " & i & " of " & recordRng.rows.count
@@ -42,8 +77,8 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
     Dim outputCol As Collection
     Set outputCol = New Collection
 
-    For Each total In totals
-        outputCol.add total.getOutput()
+    For Each Total In totals
+        outputCol.add Total.getOutput()
     Next
     
     Set computeNonRxTotals = outputCol
@@ -51,7 +86,7 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
 End Function
 
 Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
-    Dim totals As total
+    Dim totals As Total
     ' VBA does not support reflection / creating an object from a string :(
     Select Case totalName
         Case "CityFoodTotals"
@@ -145,15 +180,14 @@ Public Function computeRxTotals(ByVal totals As Collection, ByVal addresses As A
     Dim i As Long
     i = 1
     Do While i <= recordRng.rows.count - 1
-        Dim total As total
+        Dim Total As Total
         Dim record As RxTuple
         Set record = New RxTuple
 
-        ' Rx sheet columns: 1 errors, 2 visit date, 3 guest ID, then Rx guest name/med/cost groups
-        record.Tuple_ID = recordRng.Cells(i, 3).Value
-
-        For Each total In totals
-            total.count record, addresses
+        record.loadFromPasted recordRng.rows(i)
+        
+        For Each Total In totals
+            Total.count record, addresses
         Next
 
         Application.StatusBar = "Totaling Rx record " & i & " of " & recordRng.rows.count
@@ -164,8 +198,8 @@ Public Function computeRxTotals(ByVal totals As Collection, ByVal addresses As A
     Dim outputCol As Collection
     Set outputCol = New Collection
 
-    For Each total In totals
-        outputCol.add total.getOutput()
+    For Each Total In totals
+        outputCol.add Total.getOutput()
     Next
 
     Set computeRxTotals = outputCol

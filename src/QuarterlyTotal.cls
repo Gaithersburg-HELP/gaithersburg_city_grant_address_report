@@ -10,8 +10,8 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
-' Default is 0, NOT getDefaultLongVal()
-Private pQuarterlyTotals(3) As Long
+' Default is 0, NOT getDefaultLongVal(). Doubles so totals such as expenditures can have decimals
+Private pQuarterlyTotals(3) As Double
 
 Public Enum q
     one = 0
@@ -20,7 +20,7 @@ Public Enum q
     four = 3
 End Enum
 
-Public Sub increment(ByVal visitDate As Date, Optional ByVal addVal As Long = 1)
+Public Sub increment(ByVal visitDate As Date, Optional ByVal addVal As Double = 1)
     Select Case month(visitDate)
         Case 7 To 9
             pQuarterlyTotals(0) = pQuarterlyTotals(0) + addVal

@@ -30,25 +30,7 @@ End Property
 Public Property Let Tuple_ID(ByVal id As String)
     pID = id
 End Property
- 
-Public Property Get initials() As String
-    Dim cleanLastName As String
-    cleanLastName = CleanString(lastName)
-    ' Last names beginning with "Mc" should have next letter capitalized
-    If Left$(cleanLastName, 2) = "Mc" Then
-        cleanLastName = "Mc" & UCase$(Mid$(cleanLastName, 3, 1)) & Mid$(cleanLastName, 4, 99)
-    End If
-    
-    Dim cleanName As String
-    cleanName = CleanString(firstName) & " " & cleanLastName
 
-    Dim init As String
-    init = vbNullString
-    Dim words() As String
-    words = Split(cleanName, " ")
-    Dim word As Variant
-    For Each word In words
-        init = init & UCase$(Left$(word, 1))
-    Next word
-    initials = init
+Public Property Get initials() As String
+    initials = getInitials(firstName & " " & lastName)
 End Property

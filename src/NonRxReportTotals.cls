@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
-Implements total
+Implements Total
 
 Private pUniqueGuestIDsServices As Scripting.Dictionary ' key: guest ID, val: TotalOutputRow
 Private pIncludedServices As Scripting.Dictionary
@@ -37,13 +37,13 @@ Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
         pIncludedServices.add record.service, 1
     End If
     
-    Dim total As QuarterlyTotal
-    Set total = New QuarterlyTotal
-    total.increment (record.visitDate)
+    Dim Total As QuarterlyTotal
+    Set Total = New QuarterlyTotal
+    Total.increment (record.visitDate)
 
     If pUniqueGuestIDsServices.exists(record.Tuple_ID) Then
         pUniqueGuestIDsServices(record.Tuple_ID).services.addStr record.service
-        pUniqueGuestIDsServices(record.Tuple_ID).addQuarterlyTotal total
+        pUniqueGuestIDsServices(record.Tuple_ID).addQuarterlyTotal Total
         pUniqueGuestIDsServices(record.Tuple_ID).setProgram record.service
         Exit Sub
     Else
@@ -52,7 +52,7 @@ Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
         
         row.setProgram record.service
         row.services.addStr record.service
-        row.addQuarterlyTotal total
+        row.addQuarterlyTotal Total
         pUniqueGuestIDsServices.add record.Tuple_ID, row
 
         Dim addr As AddressTuple

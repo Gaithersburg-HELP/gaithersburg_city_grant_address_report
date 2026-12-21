@@ -89,6 +89,13 @@ Public Sub SetInCity(ByVal code As Variant)
                     pInCity = ValidInCity
                 Case getInCityCodeStr(InCityCode.ValidNotInCity)
                     pInCity = ValidNotInCity
+                ' Old (v3) In City values, e.g. from imported data
+                Case "No"
+                    pInCity = ValidNotInCity
+                Case "Not correctable"
+                    pInCity = Uncorrectable
+                Case "Failed autocorrection and geocoded not in city"
+                    pInCity = FailedAutocorrectNotInCity
                 Case Else
                     pInCity = NotYetGburgValidated
             End Select

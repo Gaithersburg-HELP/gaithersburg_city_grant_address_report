@@ -11,9 +11,20 @@ Attribute VB_Exposed = False
 Option Explicit
 
 Private pStrings As Scripting.Dictionary
+' Listed before pStrings in buildList
+Private pPriorityStrings As Scripting.Dictionary
 
 Private Sub Class_Initialize()
     Set pStrings = New Scripting.Dictionary
+    Set pPriorityStrings = New Scripting.Dictionary
+End Sub
+
+'@Description("Adds a string that buildList puts before all strings added with addStr")
+Public Sub addPriorityStr(ByVal str As String)
+    If pStrings.exists(str) Then pStrings.Remove str
+    If Not pPriorityStrings.exists(str) Then
+        pPriorityStrings.add str, 1
+    End If
 End Sub
 
 Public Sub addArr(ByVal arr As Variant)
@@ -24,18 +35,25 @@ Public Sub addArr(ByVal arr As Variant)
 End Sub
 
 Public Sub addStr(ByVal str As String)
+    If pPriorityStrings.exists(str) Then Exit Sub
     If Not pStrings.exists(str) Then
         pStrings.add str, 1
     End If
 End Sub
 
+'@Description("Comma separated list of sorted priority strings, then sorted strings")
 Public Function buildList() As String
-    Dim str As Variant
     Dim list As String
+    list = appendSorted(vbNullString, pPriorityStrings)
+    buildList = appendSorted(list, pStrings)
+End Function
+
+Private Function appendSorted(ByVal list As String, ByVal strings As Scripting.Dictionary) As String
+    Dim str As Variant
     Dim arr As Variant
-    
-    arr = sortArr(pStrings.Keys())
-    
+
+    arr = sortArr(strings.Keys())
+
     For Each str In arr
         If list = vbNullString Then
             list = CStr(str)
@@ -43,5 +61,5 @@ Public Function buildList() As String
             list = list & ", " & CStr(str)
         End If
     Next
-    buildList = list
+    appendSorted = list
 End Function

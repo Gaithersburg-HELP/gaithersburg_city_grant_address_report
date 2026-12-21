@@ -13,12 +13,17 @@ Option Explicit
 Public title As String
 Public includedServices As UniqueStringCol
 Public excludedServices As UniqueStringCol
+' Written before the included and excluded lists on the totals sheet
+Public includedLabel As String
+Public excludedLabel As String
 Public totalRows As TotalOutputRows
 Public wsheet As Worksheet
 
 Private Sub Class_Initialize()
     Set includedServices = New UniqueStringCol
     Set excludedServices = New UniqueStringCol
+    includedLabel = "Services included: "
+    excludedLabel = "Services excluded: "
     Set totalRows = New TotalOutputRows
     Set wsheet = NonRxTotalsSheet
 End Sub
@@ -29,8 +34,8 @@ Private Sub writeTotalsSheet()
      
     rng.Cells(1, 1) = "-"
     rng.Offset(1, 0).Cells(1, 1).Value = title
-    rng.Offset(2, 0).Cells(1, 1).Value = "Services included: " & includedServices.buildList()
-    rng.Offset(3, 0).Cells(1, 1).Value = "Services excluded: " & excludedServices.buildList()
+    rng.Offset(2, 0).Cells(1, 1).Value = fitCell(includedLabel & includedServices.buildList())
+    rng.Offset(3, 0).Cells(1, 1).Value = fitCell(excludedLabel & excludedServices.buildList())
      
     Dim i As Long
     i = 0
@@ -88,12 +93,12 @@ Private Sub writeReportRow(ByVal program As String, ByVal row As TotalOutputRow)
     If row.q4 > 0 Then
         rng.Cells(1, 16).Value = "x"
     End If
-    rng.Cells(1, 17).Value = row.services.buildList()
+    rng.Cells(1, 17).Value = fitCell(row.services.buildList())
 
 End Sub
 
 Private Sub writeReportSheet()
-    getSheetDescriptorRng(wsheet).Value = "Included services: " & includedServices.buildList() & " | Excluded services: " & excludedServices.buildList()
+    getSheetDescriptorRng(wsheet).Value = fitCell("Included services: " & includedServices.buildList() & " | Excluded services: " & excludedServices.buildList())
      
     Dim i As Long
     i = 0
@@ -119,7 +124,18 @@ Public Sub writeOutput()
     End Select
 End Sub
 
-Private Sub writeTotalCell(ByVal rng As Range, ByVal val As Long)
+'@Description("Cuts str to fit in a cell, Excel cells hold at most 32767 characters. Cut strings end with ""...""")
+Private Function fitCell(ByVal str As String) As String
+    Const MAX_CELL_CHARS As Long = 32767
+    Const CUT_MARKER As String = "..."
+    If Len(str) > MAX_CELL_CHARS Then
+        fitCell = Left$(str, MAX_CELL_CHARS - Len(CUT_MARKER)) & CUT_MARKER
+    Else
+        fitCell = str
+    End If
+End Function
+
+Private Sub writeTotalCell(ByVal rng As Range, ByVal val As Double)
     If (val <> getDefaultLongVal()) Then
         rng.Cells(1, 1).Value = val
     End If

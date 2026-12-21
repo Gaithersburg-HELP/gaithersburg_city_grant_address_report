@@ -10,43 +10,64 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
-Implements total
+Implements Total
 
 Private pIncludedServices As Scripting.Dictionary
 Private pExcludedServices As Scripting.Dictionary
 
+' Keys are "Rx guest name|medication"
+Private pUniquePairs As Scripting.Dictionary
+Private pAnnuallyUniquePayments As QuarterlyTotal
+
 Private Sub Class_Initialize()
     Set pIncludedServices = New Scripting.Dictionary
     Set pExcludedServices = New Scripting.Dictionary
+    Set pUniquePairs = New Scripting.Dictionary
+    Set pAnnuallyUniquePayments = New QuarterlyTotal
 End Sub
 
 Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
-'    Dim record As NonRxTuple
-'    Set record = tup
-'
-'    If Not pIncludedServices.exists(record.service) Then
-'        If Not pExcludedServices.exists(record.service) Then
-'            pExcludedServices.add record.service, 1
-'        End If
-'        Exit Sub
-'    End If
+    Dim record As RxTuple
+    Set record = tup
 
+    If Not isGBRxRecord(record, addrs) Then Exit Sub
+
+    Dim guestName As Variant
+    Dim medication As Variant
+    For Each guestName In record.medications.Keys
+        For Each medication In record.medications.item(guestName).Keys
+            If isEyeRx(CStr(medication)) Then
+                pExcludedServices.item(medication) = 1
+            Else
+                pIncludedServices.item(medication) = 1
+
+                Dim pair As String
+                pair = guestName & "|" & medication
+                If Not pUniquePairs.exists(pair) Then
+                    pUniquePairs.add pair, 1
+                    pAnnuallyUniquePayments.increment record.visitDate
+                End If
+            End If
+        Next
+    Next
 End Sub
 
 Public Function Total_getOutput() As TotalOutput
-    'isReport = true
-'
     Dim output As TotalOutput
     Set output = New TotalOutput
-'    output.title = "Gaithersburg HELP - County - Food Totals"
-'
-'    output.includedServices.addArr pIncludedServices.Keys
-'    output.excludedServices.addArr pExcludedServices.Keys
-'
-'    Dim row As TotalOutputRow
-'    Set row = New TotalOutputRow
-'    row.title = "All sizes - Duplicated households (# of guest IDs including multiple visits and services)"
-'    'row.addMonthlyTotal pDuplicatedHouseholds
-'    output.totalRows.addRow row
+    Set output.wsheet = RxTotalsSheet
+
+    output.title = "Gaithersburg HELP - City - Medication Totals"
+    output.includedLabel = "Rx included: "
+    output.excludedLabel = "Rx excluded: "
+    addRxToServices output.includedServices, pIncludedServices
+    addRxToServices output.excludedServices, pExcludedServices
+
+    Dim row As TotalOutputRow
+    Set row = New TotalOutputRow
+    row.title = "Annually unique medication payments (# of unique medication-Rx guest name pairs, same name visiting on the same date for two different medications count twice, same address can have multiple Rx guest names)"
+    row.addQuarterlyTotal pAnnuallyUniquePayments
+    output.totalRows.addRow row
+
     Set Total_getOutput = output
 End Function

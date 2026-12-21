@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
-Implements total
+Implements Total
 
 Private pIncludedServices As Scripting.Dictionary
 Private pExcludedServices As Scripting.Dictionary

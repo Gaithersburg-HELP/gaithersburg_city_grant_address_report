@@ -17,6 +17,8 @@ Public Function getProgramStr(ByVal progType As programType) As String
             getProgramStr = "Infant Needs"
         Case Both
             getProgramStr = "Food / Infant Needs"
+        Case RxAsst
+            getProgramStr = "Rx Asst"
     End Select
 End Function
 
@@ -188,6 +190,37 @@ Public Function CleanString(ByVal str As String) As String
     str = Replace(str, "  ", " ")
     ' Street numbers can have periods, see https://pe.usps.com/text/pub28/28c2_013.htm
     CleanString = StrConv(str, vbProperCase)
+End Function
+
+'@Description("Upper case first letter of each word.")
+Public Function getInitials(ByVal fullName As String) As String
+    Dim nameSplitArr() As String
+    nameSplitArr = RWordTrim(fullName)
+
+    Dim firstName As String
+    Dim lastName As String
+    firstName = nameSplitArr(0)
+    lastName = nameSplitArr(1)
+
+    Dim cleanLastName As String
+    cleanLastName = CleanString(lastName)
+    ' Last names beginning with "Mc" should have next letter capitalized
+    If Left$(cleanLastName, 2) = "Mc" Then
+        cleanLastName = "Mc" & UCase$(Mid$(cleanLastName, 3, 1)) & Mid$(cleanLastName, 4, 99)
+    End If
+    
+    Dim cleanName As String
+    cleanName = CleanString(firstName) & " " & cleanLastName
+
+    Dim init As String
+    init = vbNullString
+    Dim words() As String
+    words = Split(cleanName, " ")
+    Dim word As Variant
+    For Each word In words
+        init = init & UCase$(Left$(word, 1))
+    Next word
+    getInitials = init
 End Function
 
 
