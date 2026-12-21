@@ -60,42 +60,52 @@ Private Sub writeTotalsSheet()
     Next
 End Sub
 
-Private Sub writeReportSheet()
-    getSheetDescriptorRng(wsheet).Value = "Included services: " & includedServices.buildList() & " | Excluded services: " & excludedServices.buildList()
-    
+Private Sub writeReportRow(ByVal program As String, ByVal row As TotalOutputRow)
     Dim rng As Range
     Set rng = getBlankRow(wsheet.Name)
+    rng.Cells(1, 1).Value = program
+    rng.Cells(1, getReportStNoCol()).Value = row.streetNo
+    rng.Cells(1, getReportStNameCol()).Value = row.streetName
+    rng.Cells(1, getReportStTypeCol()).Value = row.streetType
+    rng.Cells(1, 5).Value = row.unit
+    rng.Cells(1, getReportAptNoCol()).Value = row.unitNum
+    rng.Cells(1, 7).Value = row.city
+    rng.Cells(1, 8).Value = row.state
+    rng.Cells(1, 9).Value = row.initials
+    rng.Cells(1, 10).Value = row.numHouseholdMembers
+    rng.Cells(1, 11).Value = row.numAdults
+    rng.Cells(1, 12).Value = row.numChildren
+    If row.q1 > 0 Then
+        rng.Cells(1, 13).Value = "x"
+    End If
+    If row.q2 > 0 Then
+        rng.Cells(1, 14).Value = "x"
+    End If
     
+    If row.q3 > 0 Then
+        rng.Cells(1, 15).Value = "x"
+    End If
+    If row.q4 > 0 Then
+        rng.Cells(1, 16).Value = "x"
+    End If
+    rng.Cells(1, 17).Value = row.services.buildList()
+
+End Sub
+
+Private Sub writeReportSheet()
+    getSheetDescriptorRng(wsheet).Value = "Included services: " & includedServices.buildList() & " | Excluded services: " & excludedServices.buildList()
+     
     Dim i As Long
     i = 0
     Dim row As TotalOutputRow
     For Each row In totalRows.rows()
-        rng.Offset(i, 0).Cells(1, 1).Value = "Food"
-        rng.Offset(i, 0).Cells(1, getReportStNoCol()).Value = row.streetNo
-        rng.Offset(i, 0).Cells(1, getReportStNameCol()).Value = row.streetName
-        rng.Offset(i, 0).Cells(1, getReportStTypeCol()).Value = row.streetType
-        rng.Offset(i, 0).Cells(1, 5).Value = row.unit
-        rng.Offset(i, 0).Cells(1, getReportAptNoCol()).Value = row.unitNum
-        rng.Offset(i, 0).Cells(1, 7).Value = row.city
-        rng.Offset(i, 0).Cells(1, 8).Value = row.state
-        rng.Offset(i, 0).Cells(1, 9).Value = row.initials
-        rng.Offset(i, 0).Cells(1, 10).Value = row.numHouseholdMembers
-        rng.Offset(i, 0).Cells(1, 11).Value = row.numAdults
-        rng.Offset(i, 0).Cells(1, 12).Value = row.numChildren
-        If row.q1 > 0 Then
-            rng.Offset(i, 0).Cells(1, 13).Value = "x"
+        If row.program = Both Then
+            writeReportRow getProgramStr(Food), row
+            writeReportRow getProgramStr(InfantNeeds), row
+        Else
+            writeReportRow getProgramStr(row.program), row
         End If
-        If row.q2 > 0 Then
-            rng.Offset(i, 0).Cells(1, 14).Value = "x"
-        End If
-        If row.q3 > 0 Then
-            rng.Offset(i, 0).Cells(1, 15).Value = "x"
-        End If
-        If row.q4 > 0 Then
-            rng.Offset(i, 0).Cells(1, 16).Value = "x"
-        End If
-        rng.Offset(i, 0).Cells(1, 17).Value = row.services.buildList()
-        
+            
         i = i + 1
     Next
 End Sub

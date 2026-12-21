@@ -7,6 +7,28 @@ Public Sub setClipboardToBlankLine()
     PasteRecordsSheet.Cells.item(1, 4).Copy
 End Sub
 
+Public Function getProgramStr(ByVal progType As programType) As String
+    Select Case progType
+        Case Unknown
+            getProgramStr = vbNullString
+        Case Food
+            getProgramStr = "Food"
+        Case InfantNeeds
+            getProgramStr = "Infant Needs"
+        Case Both
+            getProgramStr = "Food / Infant Needs"
+    End Select
+End Function
+
+Public Function isInfantNeedsService(ByVal service As String) As Boolean
+    If (Not (InStr(1, service, "baby", vbTextCompare) > 0)) And _
+       (Not (InStr(1, service, "formula", vbTextCompare) > 0)) Then
+        isInfantNeedsService = False
+    Else
+        isInfantNeedsService = True
+    End If
+End Function
+
 Public Function getDefaultLongVal() As Long
     getDefaultLongVal = -1
 End Function

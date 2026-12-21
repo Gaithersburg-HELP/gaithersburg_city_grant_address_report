@@ -44,11 +44,13 @@ Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
     If pUniqueGuestIDsServices.exists(record.Tuple_ID) Then
         pUniqueGuestIDsServices(record.Tuple_ID).services.addStr record.service
         pUniqueGuestIDsServices(record.Tuple_ID).addQuarterlyTotal total
+        pUniqueGuestIDsServices(record.Tuple_ID).setProgram record.service
         Exit Sub
     Else
         Dim row As TotalOutputRow
         Set row = New TotalOutputRow
         
+        row.setProgram record.service
         row.services.addStr record.service
         row.addQuarterlyTotal total
         pUniqueGuestIDsServices.add record.Tuple_ID, row

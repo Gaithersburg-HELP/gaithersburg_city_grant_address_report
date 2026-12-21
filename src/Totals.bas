@@ -2,6 +2,12 @@ Attribute VB_Name = "Totals"
 '@Folder "City_Grant_Address_Report.src.totals"
 Option Explicit
 
+Public Sub test()
+    If (InStr(0, "baby", "BA", vbTextCompare) > 0) Then
+        Debug.Print "found"
+    End If
+End Sub
+
 '@Description("Takes a ordered collection of Totals objects, calls count() on each on NonRx records, returns a collection of TotalOutputs in the same order")
 Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses As AddressTuples) As Collection
     Dim appStatus As Variant

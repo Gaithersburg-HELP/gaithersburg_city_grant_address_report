@@ -29,6 +29,15 @@ Public oct As Long
 Public nov As Long
 Public dec As Long
 
+Private pProgram As programType
+
+Public Enum programType
+    Unknown = 0
+    Food = 1
+    InfantNeeds = 2
+    Both = 3
+End Enum
+
 Public services As UniqueStringCol
 Public organization As String
 Public streetNo As String
@@ -63,6 +72,32 @@ Private Sub Class_Initialize()
     nov = getDefaultLongVal()
     dec = getDefaultLongVal()
 End Sub
+
+Public Property Get program() As programType
+    program = pProgram
+End Property
+
+Public Sub setProgram(ByVal service As String)
+    Dim progType As programType
+    If isInfantNeedsService(service) Then
+        progType = InfantNeeds
+    Else
+        progType = Food
+    End If
+    Select Case pProgram
+        Case Food
+            If progType = InfantNeeds Then
+                pProgram = Both
+            End If
+        Case InfantNeeds
+            If progType = Food Then
+                pProgram = Both
+            End If
+        Case Unknown
+            pProgram = progType
+    End Select
+End Sub
+
 
 Private Function subZeroForDefault(ByVal num As Long) As Long
     If num = getDefaultLongVal() Then
