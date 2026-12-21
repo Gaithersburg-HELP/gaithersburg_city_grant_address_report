@@ -9,7 +9,7 @@ End Sub
 
 Public Function getProgramStr(ByVal progType As programType) As String
     Select Case progType
-        Case Unknown
+        Case programType.Unknown
             getProgramStr = vbNullString
         Case Food
             getProgramStr = "Food"
@@ -259,6 +259,10 @@ Public Function getReportStNameCol() As Long
     getReportStNameCol = 3
 End Function
 
+Public Function getReportInitialCol() As Long
+    getReportInitialCol = 9
+End Function
+
 Public Function getReportStTypeCol() As Long
     getReportStTypeCol = 4
 End Function
@@ -282,8 +286,8 @@ Private Sub SortReport(ByVal wsheet As Worksheet)
         .SortFields.Clear
         .SortFields.add key:=Selection.Columns(getReportStNameCol()), Order:=xlAscending
         .SortFields.add key:=Selection.Columns(getReportStNoCol()), Order:=xlAscending
-        .SortFields.add key:=Selection.Columns(getReportStTypeCol()), Order:=xlAscending
         .SortFields.add key:=Selection.Columns(getReportAptNoCol()), Order:=xlAscending
+        .SortFields.add key:=Selection.Columns(getReportInitialCol()), Order:=xlAscending
         .Header = xlNo
         .SetRange Selection
         .Apply

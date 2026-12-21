@@ -1,0 +1,11 @@
+In City,User Edited,Validated Address,Validated Unit Type and No.,Validated Zip Code,Raw Address,Raw Unit Type and No.,Raw City,Raw State,Raw Zipcode,Guest ID,Test notes,Test notes
+Yes,FALSE,656 Quince Orchard Rd,St 630,,656 Quince Orchard Rd,St 630,Gaithersburg,MD,20878,Apple Rich,,in city
+Yes,FALSE,302 Cedar Ave,,,302 Cedar Ave,,Gaithersburg,MD,20877,Microsoft Root,,in city
+Yes,FALSE,303 Cedar Ave,,,302 Cedar Ave,,Gaithersburg,MD,20877,Spiky Stick,,in city
+Yes,FALSE,101 Cedar Ave,,,302 Cedar Ave,,Gaithersburg,MD,20877,Lobster Turtle,,in city
+Yes,FALSE,347 West Side Dr,Apt 101,,347 West Side Dr,Apt 101,Gaithersburg,MD,20878,Facebook Pineapple,,in city
+No,FALSE,13013 Thyme Court,,,13013 Thyme Court,,Germantown,MD,20874,Netflix Trooper,,not in city
+Yes,FALSE,31 South Summit Ave,,,31 South Summit Ave,,Gaithersburg,MD,20877,Second Quarter,,in city
+Yes,FALSE,350 Christopher Ave,,,350 Christopher Ave,,Gaithersburg,MD,20879,Fourth Quarter,,in city
+Z_discard,FALSE,MOVED,,,MOVED,,Germantown,MD,20874,Discard Melon,,discard
+,FALSE,501 N Frederick Ave,Ste 600,,501 N Frederick Ave,Ste 600,Gaithersburg,MD,20877,Needs Autocorrect,,should go to needs autocorrect

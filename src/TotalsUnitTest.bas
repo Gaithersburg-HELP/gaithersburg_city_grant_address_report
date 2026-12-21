@@ -228,3 +228,34 @@ Public Sub testSenecaInfantTotals()
 TestFail:
     OutputTestFail Assert
 End Sub
+
+'@TestMethod
+Public Sub testRxTotals()
+    On Error GoTo TestFail
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_Rx.csv", PasteRxSheet
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_Rx_Addrs.csv", AutocorrectAddrsSheet
+    
+    Dim addrs As AddressTuples
+    Set addrs = addresses.loadAddresses()
+    
+    Dim col As Collection
+    Set col = New Collection
+    totals.addTotalToCol "RxAsstTotals", col
+    totals.addTotalToCol "RxMedTotals", col
+    totals.addTotalToCol "RxExamTotals", col
+    totals.addTotalToCol "RxGlassTotals", col
+    totals.addTotalToCol "RxReportTotals", col
+    
+    Dim outputCol As Collection
+    Set outputCol = totals.computeRxTotals(col, addrs)
+    
+    MacroEntry RxTotalsSheet
+    writeOutputCol outputCol
+    MacroExit RxTotalsSheet
+    
+    CompareSheetCSV Assert, RxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Rx_Output.csv"
+    
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub

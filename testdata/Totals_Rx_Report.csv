@@ -1,0 +1,7 @@
+Program,Street_No,Street_Name,Street_Type,Apt,Apt_No,City,State,Client_Initials,# of members,# of adults,# of children,Q1,Q2,Q3,Q4
+Rx Asst,101,Cedar,Ave,,,Gaithersburg,MD,LT,1,1,0,,x,x,x
+Rx Asst,302,Cedar,Ave,,,Gaithersburg,MD,MR,2,2,0,,,x,x
+Rx Asst,303,Cedar,Ave,,,Gaithersburg,MD,SS,4,4,0,x,,x,x
+Rx Asst,350,Christopher,Ave,,,Gaithersburg,MD,FQ,1,1,0,,,,x
+Rx Asst,31,S Summit,Ave,,,Gaithersburg,MD,SQ,1,1,0,,x,,
+Rx Asst,347,W Side,Dr,Apt,101,Gaithersburg,MD,FP,1,1,0,,,x,
