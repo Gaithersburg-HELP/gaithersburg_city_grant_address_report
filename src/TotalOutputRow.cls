@@ -116,7 +116,7 @@ Private Function subDefaultForZero(ByVal num As Long) As Long
 End Function
 
 Private Function addToPossiblyDefault(ByVal possiblyDefault As Long, ByVal add As Long) As Long
-    If possiblyDefault = getDefaultLongVal() Then
+    If possiblyDefault = getDefaultLongVal() And add > 0 Then
         addToPossiblyDefault = add
     Else
         addToPossiblyDefault = possiblyDefault + add
