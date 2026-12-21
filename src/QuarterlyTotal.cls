@@ -10,6 +10,7 @@ Attribute VB_Exposed = False
 '@Folder("City_Grant_Address_Report.src.totals")
 Option Explicit
 
+' Default is 0, NOT getDefaultLongVal()
 Private pQuarterlyTotals(3) As Long
 
 Public Enum q

@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '@Folder "City_Grant_Address_Report.src.tuple"
 Option Explicit
 
-Implements tuple
+Implements Tuple
 
 Private pID As String
 

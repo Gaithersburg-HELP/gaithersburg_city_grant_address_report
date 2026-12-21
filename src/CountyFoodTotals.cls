@@ -64,7 +64,7 @@ Private Sub Class_Initialize()
     Set output = New TotalOutput
 End Sub
 
-Public Sub Total_count(ByVal tup As tuple, ByVal addrs As AddressTuples)
+Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
     Dim record As NonRxTuple
     Set record = tup
     
@@ -100,7 +100,7 @@ Public Sub Total_count(ByVal tup As tuple, ByVal addrs As AddressTuples)
         pUnduplicatedHouseholds.increment record.visitDate
         
         Dim zip As String
-        zip = addrs.tuple(record.Tuple_ID).zipcode()
+        zip = addrs.Tuple(record.Tuple_ID).zipcode()
         If Not pUnduplicatedHouseholds_Zipcodes.exists(zip) Then
             pUnduplicatedHouseholds_Zipcodes.add zip, New MonthlyTotal
         End If

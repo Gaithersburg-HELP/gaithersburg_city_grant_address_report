@@ -233,7 +233,7 @@ Public Sub addAddresses()
     Dim i As Long
     i = 1
     Dim addrToAdd As AddressTuple
-    Dim tup As tuple
+    Dim tup As Tuple
     Do While i <= pastedRng.rows.count - 1
         Set addrToAdd = loadAddrFromPastedSheet(i)
         Set tup = addrToAdd
@@ -266,7 +266,7 @@ Public Sub validateAndTotalAddresses(Optional ByVal addresses As AddressTuples =
     IDs = addresses.IDs
     
     Do While i <= addresses.length
-        Set addrTup = addresses.tuple(IDs(i - 1))
+        Set addrTup = addresses.Tuple(IDs(i - 1))
         On Error GoTo ValidationError
         validateAddress addrTup
 ValidationError:
@@ -286,7 +286,7 @@ ValidationError:
     i = 1
     Do While i <= addresses.length
         Dim tup As AddressTuple
-        Set addrTup = addresses.tuple(IDs(i - 1))
+        Set addrTup = addresses.Tuple(IDs(i - 1))
         rng.Cells(i, getErrorCol()).Value = addrTup.error
         rng.Cells(i, getInCityCol()).Value = addrTup.InCityStr
         rng.Cells(i, getUserEditedCol()).Value = addrTup.UserEdited

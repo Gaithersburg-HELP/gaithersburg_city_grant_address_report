@@ -122,6 +122,10 @@ Public Function getVisitDateCol() As Long
     getVisitDateCol = 2
 End Function
 
+Public Function getSheetDescriptorRng(ByVal wsheet As Worksheet) As Range
+    Set getSheetDescriptorRng = wsheet.Cells(1, 1)
+End Function
+
 '@Description("Always adds one blank row to data range below headers")
 Public Function getDataRng(ByVal wsheet As Worksheet) As Range
     Set getDataRng = wsheet.UsedRange.Offset(2).Resize(wsheet.UsedRange.rows.count - 1)
@@ -140,9 +144,9 @@ Public Sub ClearAll()
     For i = 1 To ThisWorkbook.Sheets.count
         getDataRng(ThisWorkbook.Sheets.[_Default](i)).ClearContents
     Next
-    
-   PasteRecordsSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
-   PasteRxSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
+
+    PasteRecordsSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
+    PasteRxSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
 End Sub
 
 Public Sub TestSetupCleanup()
@@ -309,7 +313,7 @@ Public Function arrayToCol(ByRef arr() As Variant) As Collection
     Set col = New Collection
     
     For Each item In arr
-        col.add (item)
+        col.add item
     Next
     
     Set arrayToCol = col

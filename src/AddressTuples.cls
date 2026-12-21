@@ -29,8 +29,8 @@ Public Property Get exists(ByVal id As String) As Boolean
     exists = addressTupleDict.exists(id)
 End Property
 
-Public Property Get tuple(ByVal id As String) As AddressTuple
-    Set tuple = addressTupleDict.item(id)
+Public Property Get Tuple(ByVal id As String) As AddressTuple
+    Set Tuple = addressTupleDict.item(id)
 End Property
 
 Public Property Get length() As Long

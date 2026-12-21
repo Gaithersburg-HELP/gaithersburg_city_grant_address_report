@@ -55,7 +55,7 @@ Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
     ' VBA does not support reflection / creating an object from a string :(
     Select Case totalName
         Case "CityFoodTotals"
-            Set totals = New cityFoodTotals
+            Set totals = New CityFoodTotals
             col.add totals
         Case "CityInfantTotals"
             Set totals = New CityInfantTotals
@@ -87,6 +87,15 @@ Public Sub addTotalToCol(ByVal totalName As String, ByVal col As Collection)
     End Select
 End Sub
 
+Public Sub writeOutputCol(ByVal outputCol As Collection)
+    Dim output As TotalOutput
+    For Each output In outputCol
+        output.writeOutput
+    Next
+    
+    SortReports
+End Sub
+
 Public Sub computeAndWriteNonRxTotals(Optional ByVal addresses As AddressTuples)
     If addresses Is Nothing Then
         addresses = loadAddresses()
@@ -96,18 +105,24 @@ Public Sub computeAndWriteNonRxTotals(Optional ByVal addresses As AddressTuples)
     Set totalCol = New Collection
     
     addTotalToCol "CityFoodTotals", totalCol
+    addTotalToCol "CountyFoodTotals", totalCol
+    addTotalToCol "NonRxReportTotals", totalCol
     
     'TODO ...
     
     Dim outputCol As Collection
     Set outputCol = computeNonRxTotals(totalCol, addresses)
     
-    Dim output As TotalOutput
-    For Each output In outputCol
-        output.writeOutput
-    Next
+    getDataRng(NonRxTotalsSheet).ClearContents
+    getDataRng(NonRxReportSheet).ClearContents
+
+    writeOutputCol outputCol
 End Sub
 
 Public Sub computeAndWriteRxTotals()
-
+    getDataRng(RxTotalsSheet).ClearContents
+    getDataRng(RxReportSheet).ClearContents
+    
+    Dim outputCol As Collection
+    writeOutputCol outputCol
 End Sub

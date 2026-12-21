@@ -33,7 +33,7 @@ Private Sub Class_Initialize()
     Set pPoundsOfFood = New QuarterlyTotal
 End Sub
 
-Public Sub Total_count(ByVal tup As tuple, ByVal addrs As AddressTuples)
+Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
     Dim record As NonRxTuple
     Set record = tup
     
@@ -44,7 +44,7 @@ Public Sub Total_count(ByVal tup As tuple, ByVal addrs As AddressTuples)
         Exit Sub
     End If
     
-    If addrs.tuple(record.Tuple_ID).InCity = ValidInCity Then
+    If addrs.Tuple(record.Tuple_ID).InCity = ValidInCity Then
         If Not pGBUniqueIDs.exists(record.Tuple_ID) Then
             pGBUniqueIDs.add record.Tuple_ID, 1
             pGBAnnuallyUniqueResidents.increment record.visitDate, record.householdTotal

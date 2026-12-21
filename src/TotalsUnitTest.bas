@@ -134,10 +134,7 @@ Public Sub testGburgHELPFoodTotals()
     Set outputCol = totals.computeNonRxTotals(col, addrs)
     
     MacroEntry NonRxTotalsSheet
-    Dim output As TotalOutput
-    For Each output In outputCol
-        output.writeOutput
-    Next
+    writeOutputCol outputCol
     MacroExit NonRxTotalsSheet
     
     CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_1_Output.csv"
@@ -158,18 +155,16 @@ Public Sub testNonRxReportTotals()
     
     Dim col As Collection
     Set col = New Collection
-    totals.addTotalToCol "CountyFoodTotals", col
+    totals.addTotalToCol "NonRxReportTotals", col
     
     Dim outputCol As Collection
     Set outputCol = totals.computeNonRxTotals(col, addrs)
     
     MacroEntry NonRxReportSheet
-    Dim output As TotalOutput
-    For Each output In outputCol
-        output.writeOutput
-    Next
+    writeOutputCol outputCol
     MacroExit NonRxReportSheet
     
+    Assert.AreEqual "Included services: 7, Baby Cereal, Baby food ( Up to 1 Year), Clothes, Doof, Food, Food-Delivery, Milk-based Formula (Up to 1 Year), Soy-based Formula (Up to 15 Months) | Excluded services: Baby Essentials, Rx Asst", getSheetDescriptorRng(NonRxReportSheet).Value, "Description incorrect"
     CompareSheetCSV Assert, NonRxReportSheet.Name, ThisWorkbook.path & "\testdata\Totals_6_NonRxReport.csv"
     
     Exit Sub

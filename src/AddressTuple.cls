@@ -10,7 +10,7 @@ Attribute VB_Exposed = False
 '@Folder "City_Grant_Address_Report.src.tuple"
 Option Explicit
 
-Implements tuple
+Implements Tuple
 
 Public Enum InCityCode
     NotYetGburgValidated = 0
@@ -403,7 +403,7 @@ Public Property Let RawZip(ByVal str As String)
     pRawZip = Left$(Trim(str), 5)
 End Property
 
-Public Sub merge(ByVal tup As tuple)
+Public Sub merge(ByVal tup As Tuple)
     Dim addressTup As AddressTuple
     Set addressTup = tup
 
