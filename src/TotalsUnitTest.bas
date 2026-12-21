@@ -188,9 +188,9 @@ Public Sub testCityInfantTotals()
     Dim outputCol As Collection
     Set outputCol = totals.computeNonRxTotals(col, addrs)
     
-    MacroEntry NonRxReportSheet
+    MacroEntry NonRxTotalsSheet
     writeOutputCol outputCol
-    MacroExit NonRxReportSheet
+    MacroExit NonRxTotalsSheet
     
     CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Infant_Output.csv"
     
@@ -199,3 +199,32 @@ TestFail:
     OutputTestFail Assert
 End Sub
 
+'@TestMethod
+Public Sub testSenecaInfantTotals()
+    On Error GoTo TestFail
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_Seneca.csv", PasteRecordsSheet
+    PasteByMacro ThisWorkbook.path & "\testdata\Totals_Seneca_Addrs.csv", AutocorrectAddrsSheet
+    
+    Dim addrs As AddressTuples
+    Set addrs = addresses.loadAddresses()
+    
+    Dim col As Collection
+    Set col = New Collection
+    totals.addTotalToCol "CitySenecaPantryTotals", col
+    totals.addTotalToCol "CitySenecaDeliveryTotals", col
+    totals.addTotalToCol "CitySenecaDistTotals", col
+    totals.addTotalToCol "CitySenecaFoodTotals", col
+    
+    Dim outputCol As Collection
+    Set outputCol = totals.computeNonRxTotals(col, addrs)
+    
+    MacroEntry NonRxTotalsSheet
+    writeOutputCol outputCol
+    MacroExit NonRxTotalsSheet
+    
+    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Seneca_Output.csv"
+    
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub

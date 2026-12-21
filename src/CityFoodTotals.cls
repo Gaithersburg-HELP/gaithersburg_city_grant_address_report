@@ -37,6 +37,10 @@ Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
     Dim record As NonRxTuple
     Set record = tup
     
+    If addrs.Tuple(record.Tuple_ID).InCity <> ValidInCity Then
+        Exit Sub
+    End If
+    
     If Not pIncludedServices.exists(record.service) Then
         If Not pExcludedServices.exists(record.service) Then
             pExcludedServices.add record.service, 1
@@ -44,16 +48,14 @@ Public Sub Total_count(ByVal tup As Tuple, ByVal addrs As AddressTuples)
         Exit Sub
     End If
     
-    If addrs.Tuple(record.Tuple_ID).InCity = ValidInCity Then
-        If Not pGBUniqueIDs.exists(record.Tuple_ID) Then
-            pGBUniqueIDs.add record.Tuple_ID, 1
-            pGBAnnuallyUniqueResidents.increment record.visitDate, record.householdTotal
-            pGBAnnuallyUniqueHouseholds.increment record.visitDate
-        End If
-        
-        pGBNonUniqueHouseholds.increment (record.visitDate)
+    If Not pGBUniqueIDs.exists(record.Tuple_ID) Then
+        pGBUniqueIDs.add record.Tuple_ID, 1
+        pGBAnnuallyUniqueResidents.increment record.visitDate, record.householdTotal
+        pGBAnnuallyUniqueHouseholds.increment record.visitDate
     End If
     
+    pGBNonUniqueHouseholds.increment (record.visitDate)
+
     pPoundsOfFood.increment record.visitDate, 8 * record.householdTotal
 End Sub
 
@@ -82,7 +84,7 @@ Public Function Total_getOutput() As TotalOutput
     output.totalRows.addRow row
     
     Set row = New TotalOutputRow
-    row.title = "Total GB + Non-GB pounds of food (8*# of duplicated household members, residents + non-residents)"
+    row.title = "Total GB pounds of food (8*# of duplicated household members in GB)"
     row.addQuarterlyTotal pPoundsOfFood
     output.totalRows.addRow row
     
