@@ -36,8 +36,8 @@ End Sub
 Public Function Total_getOutput() As TotalOutput
     'isReport = true
 '
-'    Dim output As TotalOutput
-'    Set output = New TotalOutput
+    Dim output As TotalOutput
+    Set output = New TotalOutput
 '    output.title = "Gaithersburg HELP - County - Food Totals"
 '
 '    output.includedServices.addArr pIncludedServices.Keys
@@ -48,5 +48,6 @@ Public Function Total_getOutput() As TotalOutput
 '    row.title = "All sizes - Duplicated households (# of guest IDs including multiple visits and services)"
 '    'row.addMonthlyTotal pDuplicatedHouseholds
 '    output.totalRows.addRow row
+    Set Total_getOutput = output
 End Function
 
