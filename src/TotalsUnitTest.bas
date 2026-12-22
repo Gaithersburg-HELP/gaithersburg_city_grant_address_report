@@ -109,7 +109,7 @@ Public Sub TestTotalsUI()
     countyNonRxTotals.writeOutput
     MacroExit NonRxTotalsSheet
     
-    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
+    CompareSheetCSV Assert, NonRxTotalsSheet.name, ThisWorkbook.path & "\testdata\TotalsUI.csv"
     
     Exit Sub
 TestFail:
@@ -137,7 +137,7 @@ Public Sub testGburgHELPFoodTotals()
     writeOutputCol outputCol
     MacroExit NonRxTotalsSheet
     
-    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_1_Output.csv"
+    CompareSheetCSV Assert, NonRxTotalsSheet.name, ThisWorkbook.path & "\testdata\Totals_1_Output.csv"
     
     Exit Sub
 TestFail:
@@ -165,7 +165,7 @@ Public Sub testNonRxReportTotals()
     MacroExit NonRxReportSheet
     
     Assert.AreEqual "Included services: 7, Baby Cereal, Baby food ( Up to 1 Year), Clothes, Doof, Food, Food-Delivery, Milk-based Formula (Up to 1 Year), Soy-based Formula (Up to 15 Months) | Excluded services: Baby Essentials, Rx Asst", getSheetDescriptorRng(NonRxReportSheet).Value, "Description incorrect"
-    CompareSheetCSV Assert, NonRxReportSheet.Name, ThisWorkbook.path & "\testdata\Totals_6_NonRxReport.csv"
+    CompareSheetCSV Assert, NonRxReportSheet.name, ThisWorkbook.path & "\testdata\Totals_6_NonRxReport.csv"
     
     Exit Sub
 TestFail:
@@ -192,7 +192,7 @@ Public Sub testCityInfantTotals()
     writeOutputCol outputCol
     MacroExit NonRxTotalsSheet
     
-    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Infant_Output.csv"
+    CompareSheetCSV Assert, NonRxTotalsSheet.name, ThisWorkbook.path & "\testdata\Totals_Infant_Output.csv"
     
     Exit Sub
 TestFail:
@@ -222,7 +222,7 @@ Public Sub testSenecaInfantTotals()
     writeOutputCol outputCol
     MacroExit NonRxTotalsSheet
     
-    CompareSheetCSV Assert, NonRxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Seneca_Output.csv"
+    CompareSheetCSV Assert, NonRxTotalsSheet.name, ThisWorkbook.path & "\testdata\Totals_Seneca_Output.csv"
     
     Exit Sub
 TestFail:
@@ -253,8 +253,8 @@ Public Sub testRxTotals()
     writeOutputCol outputCol
     MacroExit RxTotalsSheet
     
-    CompareSheetCSV Assert, RxTotalsSheet.Name, ThisWorkbook.path & "\testdata\Totals_Rx_Output.csv"
-    CompareSheetCSV Assert, RxReportSheet.Name, ThisWorkbook.path & "\testdata\Totals_Rx_Report.csv"
+    CompareSheetCSV Assert, RxTotalsSheet.name, ThisWorkbook.path & "\testdata\Totals_Rx_Output.csv"
+    CompareSheetCSV Assert, RxReportSheet.name, ThisWorkbook.path & "\testdata\Totals_Rx_Report.csv"
     
     Exit Sub
 TestFail:

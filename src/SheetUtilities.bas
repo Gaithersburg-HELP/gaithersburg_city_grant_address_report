@@ -2,6 +2,8 @@ Attribute VB_Name = "SheetUtilities"
 '@Folder "City_Grant_Address_Report.src"
 Option Explicit
 
+Public Const DATE_FORMAT As String = "yyyy-mm-dd hh:mm:ss"
+
 Public Sub setClipboardToBlankLine()
     ' copy a blank cell, other methods don't work, see issue #7
     PasteRecordsSheet.Cells.item(1, 4).Copy
@@ -60,7 +62,8 @@ Public Function sheetToCSVArray(ByVal sheetName As String, Optional ByVal rng As
     Set TempWB = Application.Workbooks.add(1)
     ' NOTE following method sometimes fails (race condition?) if doing this in a new app
     ' or possibly started happening after protecting sheets or Application.Visible
-    TempWB.Sheets.[_Default](1).Range("A1").PasteSpecial Paste:=xlPasteValues
+    ' Don't use xlPasteValues, clobbers dates
+    TempWB.Sheets.[_Default](1).Range("A1").PasteSpecial Paste:=xlPasteFormulasAndNumberFormats
     
     Dim MyFileName As String
     MyFileName = LibFileTools.GetLocalPath(ThisWorkbook.path) & "\test_" & sheetName & Format$(Time, "hh-mm-ss") & ".csv"
@@ -96,12 +99,19 @@ Public Function getAPIKeyRng() As Range
     Set getAPIKeyRng = PasteRecordsSheet.Range("C1")
 End Function
 
-'@Description("Returns blank row after all data, assuming Column A is filled in last row")
+'@Description("Returns blank row after all data, assuming given column is filled in last row")
 Public Function getBlankRow(ByVal sheetName As String) As Range
     Dim sheet As Worksheet
     Set sheet = ThisWorkbook.Worksheets.[_Default](sheetName)
+    Dim col As Long
+    col = 2
     
-    Set getBlankRow = sheet.rows.item(sheet.rows.item(sheet.rows.count).End(xlUp).row + 1)
+    Select Case sheetName
+        Case RxTotalsSheet.name, NonRxTotalsSheet.name
+            col = 1
+    End Select
+    
+    Set getBlankRow = sheet.rows.item(sheet.rows.item(sheet.rows.count).Cells(1, col).End(xlUp).row + 1)
 End Function
 
 
@@ -159,6 +169,11 @@ Public Sub ProtectSheet(ByVal wsheet As Worksheet)
     wsheet.Protect AllowFormattingColumns:=False, AllowFormattingRows:=False, AllowSorting:=True, AllowFiltering:=True
 End Sub
 
+Public Sub ClearRecord(wsheet As Worksheet)
+    getDataRng(wsheet).ClearContents
+    wsheet.Columns.item(getVisitDateCol()).NumberFormat = DATE_FORMAT
+End Sub
+
 Public Sub ClearAll()
     '@Ignore FunctionReturnValueDiscarded
     InterfaceButtons.MacroEntry ThisWorkbook.ActiveSheet
@@ -169,8 +184,8 @@ Public Sub ClearAll()
         getDataRng(ThisWorkbook.Sheets.[_Default](i)).ClearContents
     Next
 
-    PasteRecordsSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
-    PasteRxSheet.Columns.item(getVisitDateCol()).NumberFormat = "mm/dd/yyyy"
+    PasteRecordsSheet.Columns.item(getVisitDateCol()).NumberFormat = DATE_FORMAT
+    PasteRxSheet.Columns.item(getVisitDateCol()).NumberFormat = DATE_FORMAT
 End Sub
 
 Public Sub TestSetupCleanup()

@@ -97,7 +97,7 @@ Option Private Module
         Private Declare PtrSafe Function RemoveDirectoryW Lib "kernel32" (ByVal lpPathName As LongPtr) As Long
         Private Declare PtrSafe Function GetFileSecurityW Lib "advapi32.dll" (ByVal lpFileName As LongPtr, ByVal RequestedInformation As Long, ByVal pSecurityDescriptor As LongPtr, ByVal nLength As Long, ByRef lpnLengthNeeded As Long) As Long
         Private Declare PtrSafe Function GetSecurityDescriptorOwner Lib "advapi32.dll" (ByVal pSecurityDescriptor As LongPtr, ByRef pOwner As LongPtr, ByRef lpbOwnerDefaulted As Long) As Long
-        Private Declare PtrSafe Function LookupAccountSidW Lib "advapi32.dll" (ByVal lpSystemName As LongPtr, ByVal Sid As LongPtr, ByVal Name As LongPtr, ByRef cchName As Long, ByVal ReferencedDomainName As LongPtr, ByRef cchReferencedDomainName As Long, ByRef peUse As Long) As Long
+        Private Declare PtrSafe Function LookupAccountSidW Lib "advapi32.dll" (ByVal lpSystemName As LongPtr, ByVal Sid As LongPtr, ByVal name As LongPtr, ByRef cchName As Long, ByVal ReferencedDomainName As LongPtr, ByRef cchReferencedDomainName As Long, ByRef peUse As Long) As Long
         Private Declare PtrSafe Function MultiByteToWideChar Lib "kernel32" (ByVal codePage As Long, ByVal dwFlags As Long, ByVal lpMultiByteStr As LongPtr, ByVal cbMultiByte As Long, ByVal lpWideCharStr As LongPtr, ByVal cchWideChar As Long) As Long
         Private Declare PtrSafe Function WideCharToMultiByte Lib "kernel32" (ByVal codePage As Long, ByVal dwFlags As Long, ByVal lpWideCharStr As LongPtr, ByVal cchWideChar As Long, ByVal lpMultiByteStr As LongPtr, ByVal cbMultiByte As Long, ByVal lpDefaultChar As LongPtr, ByVal lpUsedDefaultChar As LongPtr) As Long
         Private Declare PtrSafe Function SHGetKnownFolderPath Lib "shell32" (ByRef rfID As GUID, ByVal dwFlags As Long, ByVal hToken As LongPtr, ByRef pszPath As LongPtr) As Long
@@ -727,7 +727,7 @@ Public Function BrowseForFolder(Optional ByRef initialPath As String _
             .InitialFileName = initDir
         ElseIf LenB(.InitialFileName) = 0 Then
             On Error Resume Next
-            Select Case app.Name
+            Select Case app.name
             Case "Microsoft Excel"
                 initDir = GetLocalPath(app.ThisWorkbook.path, , True)
             Case "Microsoft Word"
@@ -1762,12 +1762,12 @@ Private Sub CollectFSOItems(ByVal fsoItems As Object _
     On Error Resume Next
     If exclAttr = 0 Then
         For Each fsoItem In fsoItems
-            collOut.add pathPrefix & fsoItem.Name
+            collOut.add pathPrefix & fsoItem.name
         Next fsoItem
     Else
         For Each fsoItem In fsoItems
             If (fsoItem.Attributes And exclAttr) = 0 Then
-                collOut.add pathPrefix & fsoItem.Name
+                collOut.add pathPrefix & fsoItem.name
             End If
         Next fsoItem
     End If
@@ -2458,7 +2458,7 @@ Public Function GetSpecialFolderPath(ByVal sfc As SpecialFolderConstant _
     '
     On Error Resume Next
     Dim app As Object:        Set app = Application
-    Dim inExcel As Boolean:   inExcel = (app.Name = "Microsoft Excel")
+    Dim inExcel As Boolean:   inExcel = (app.name = "Microsoft Excel")
     Dim appVersion As Double: appVersion = val(app.Version)
     On Error GoTo 0
     '

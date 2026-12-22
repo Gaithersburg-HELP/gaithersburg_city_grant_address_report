@@ -11,7 +11,7 @@ Public Function MacroEntry(ByVal wsheetToReturn As Worksheet) As Boolean
         Set wsheet = ThisWorkbook.Sheets.[_Default](i)
         
         If wsheet.FilterMode = True Then
-            MsgBox "Disable filter on " & wsheet.Name & " and try again"
+            MsgBox "Disable filter on " & wsheet.name & " and try again"
             MacroEntry = False
             Exit Function
         End If
@@ -59,28 +59,51 @@ Public Sub PasteRecords(ByVal sheet As Worksheet, Optional ByVal skipError As Bo
         startCol = 1
     End If
 
-    getBlankRow(sheet.Name).Cells.item(1, startCol).PasteSpecial Paste:=xlPasteValues
+    getBlankRow(sheet.name).Cells.item(1, startCol).PasteSpecial Paste:=xlPasteValues
     
     sheet.Cells.item(1, 1).Select
-    sheet.Protect
+  
     Application.ScreenUpdating = True
 End Sub
 
-'@EntryPoint
 Public Sub PasteAddAddrsRecords()
+    addresses.addAddresses
+    addresses.validateAndTotalAddresses
+End Sub
+
+'@EntryPoint
+Public Sub userClicks(Optional ByVal caller As String)
     Dim confirmResponse As VbMsgBoxResult
-    confirmResponse = MsgBox("Are you sure you wish to paste records and add addresses to the database?", vbYesNo + vbQuestion, "Confirmation")
+    confirmResponse = MsgBox("Are you sure you wish to continue?", vbYesNo + vbQuestion, "Confirmation")
     If confirmResponse = vbNo Then
         Exit Sub
     End If
 
-    PasteRecordsSheet.Activate
-    PasteRecords PasteRecordsSheet
+    Dim wsheet As Worksheet
+    Set wsheet = ThisWorkbook.ActiveSheet
     
-    If Not MacroEntry(ThisWorkbook.ActiveSheet) Then Exit Sub
+    'For naming buttons. Name takes effect on re-run
+    'ActiveSheet.Shapes(Application.Caller).name = "PasteAndTotalRecords"
+
+    Dim name As String
+    If caller <> vbNullString Then
+        name = caller
+    Else
+        name = Application.caller
+    End If
+
+    ' Paste functions must be called before MacroEntry
+    If name = "PasteAndTotalRecords" Then
+        PasteRecordsSheet.Activate
+        PasteRecords PasteRecordsSheet
+    End If
+        
+    If Not MacroEntry(wsheet) Then Exit Sub
     
-    addresses.addAddresses
-    addresses.validateAndTotalAddresses
+    Select Case caller
+        Case "PasteAndTotalRecords"
+            PasteAddAddrsRecords
+    End Select
     
-    MacroExit AutocorrectAddrsSheet
+    MacroExit wsheet
 End Sub

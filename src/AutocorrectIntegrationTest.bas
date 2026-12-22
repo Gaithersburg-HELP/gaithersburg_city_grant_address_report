@@ -41,7 +41,8 @@ Private Sub TestCleanup()
     SheetUtilities.TestSetupCleanup
 End Sub
 
-Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal wsheet As Variant, Optional ByVal skipError As Boolean)
+'@Description("Returns open workbook, close after pasting")
+Public Function CopyTestRecords(ByVal csvPath As String) As Workbook
     ' Must be called before copying
     MacroEntry PasteRecordsSheet
     
@@ -54,6 +55,13 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, O
     Set rngToCopy = rngToCopy.Resize(rngToCopy.rows.count - 1, rngToCopy.Columns.count - 1)
     rngToCopy.Copy
     
+    Set CopyTestRecords = bookToCopy
+End Function
+
+Public Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, Optional ByVal wsheet As Variant, Optional ByVal skipError As Boolean)
+    Dim wbook As Workbook
+    Set wbook = CopyTestRecords(csvPath)
+    
     ThisWorkbook.Activate
     If IsMissing(wsheet) Then
         Application.Run pasteFn
@@ -63,7 +71,7 @@ Private Sub PasteTestRecords(ByVal csvPath As String, ByVal pasteFn As String, O
     
     setClipboardToBlankLine
     
-    bookToCopy.Close
+    wbook.Close
 End Sub
 
 Public Sub PasteByMacro(ByVal csvPath As String, ByVal wsheet As Worksheet, Optional ByVal skipError As Boolean = True)
@@ -83,12 +91,13 @@ Public Sub TestAllAddresses_1()
     On Error GoTo TestFail
     
     Fakes.MsgBox.Returns vbYes
-    
-    MacroEntry PasteRecordsSheet
-    PasteByUserAddrsTestRecords ThisWorkbook.path & "\testdata\AllAddresses_1.csv"
+    Dim wbook As Workbook
+    Set wbook = CopyTestRecords(ThisWorkbook.path & "\testdata\AllAddresses_1.csv")
+    userClicks "PasteAndTotalRecords"
+    wbook.Close
     
     Fakes.MsgBox.Verify.Once
-    CompareSheetCSV Assert, AutocorrectAddrsSheet.Name, ThisWorkbook.path & "\testdata\AllAddresses_1_Addrs.csv"
+    CompareSheetCSV Assert, AutocorrectAddrsSheet.name, ThisWorkbook.path & "\testdata\AllAddresses_1_Addrs.csv"
  
     Exit Sub
 TestFail:

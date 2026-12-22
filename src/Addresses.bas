@@ -40,7 +40,7 @@ Public Function loadAddresses() As AddressTuples
     Dim appStatus As Variant
     If Application.StatusBar = False Then appStatus = False Else appStatus = Application.StatusBar
     
-    Application.StatusBar = "Loading address 1 of " & getBlankRow(AutocorrectAddrsSheet.Name).row
+    Application.StatusBar = "Loading address 1 of " & getBlankRow(AutocorrectAddrsSheet.name).row
     
     Dim i As Long
     i = 1
