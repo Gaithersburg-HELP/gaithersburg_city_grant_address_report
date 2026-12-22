@@ -71,6 +71,9 @@ Public Sub PasteAddAddrsRecords()
     addresses.validateAndTotalAddresses
 End Sub
 
+Public Sub PasteAddRxRecords()
+    totals.computeAndWriteRxTotals
+End Sub
 '@EntryPoint
 Public Sub userClicks(Optional ByVal caller As String)
     Dim confirmResponse As VbMsgBoxResult
@@ -83,7 +86,7 @@ Public Sub userClicks(Optional ByVal caller As String)
     Set wsheet = ThisWorkbook.ActiveSheet
     
     'For naming buttons. Name takes effect on re-run
-    'ActiveSheet.Shapes(Application.Caller).name = "PasteAndTotalRecords"
+    'ActiveSheet.Shapes(Application.caller).name = "PasteAndTotalRxRecords"
 
     Dim name As String
     If caller <> vbNullString Then
@@ -96,6 +99,9 @@ Public Sub userClicks(Optional ByVal caller As String)
     If name = "PasteAndTotalRecords" Then
         PasteRecordsSheet.Activate
         PasteRecords PasteRecordsSheet
+    ElseIf name = "PasteAndTotalRxRecords" Then
+        PasteRxSheet.Activate
+        PasteRecords PasteRxSheet
     End If
         
     If Not MacroEntry(wsheet) Then Exit Sub
@@ -103,6 +109,8 @@ Public Sub userClicks(Optional ByVal caller As String)
     Select Case caller
         Case "PasteAndTotalRecords"
             PasteAddAddrsRecords
+        Case "PasteAndTotalRxRecords"
+            PasteAddRxRecords
     End Select
     
     MacroExit wsheet
