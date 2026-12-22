@@ -65,7 +65,7 @@ Public Function Total_getOutput() As TotalOutput
 
     Dim row As TotalOutputRow
     Set row = New TotalOutputRow
-    row.title = "Annually unique medication payments (# of unique medication-Rx guest name pairs, same name visiting on the same date for two different medications count twice, same address can have multiple Rx guest names)"
+    row.title = "Annually unique medication payments to GB guest names (# of unique medication-Rx guest name pairs, same name visiting on the same date for two different medications count twice, same address can have multiple Rx guest names)"
     row.addQuarterlyTotal pAnnuallyUniquePayments
     output.totalRows.addRow row
 

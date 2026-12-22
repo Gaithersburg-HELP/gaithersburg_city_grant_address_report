@@ -3,7 +3,7 @@ Rx Totals,Q1 Jul-Sep,Q2 Oct-Dec,Q3 Jan-Mar,Q4 Apr-Jun,Annual,July,August,Septemb
 Gaithersburg HELP - City - Medication Totals,,,,,,,,,,,,,,,,,
 "Rx included: Amlodipine, Atorvastatin, Ferrous, Gabapentin, Gavilyte, Humalog, Hydrocortisone, Losartan, Nexlizet, Pantoprazole, Spironolactone, Tamsulosin",,,,,,,,,,,,,,,,,
 "Rx excluded: Eye exam, Eyeglasses",,,,,,,,,,,,,,,,,
-"Annually unique medication payments (# of unique medication-Rx guest name pairs, same name visiting on the same date for two different medications count twice, same address can have multiple Rx guest names)",,4,12,3,19,,,,,,,,,,,,
+"Annually unique medication payments to GB guest names (# of unique medication-Rx guest name pairs, same name visiting on the same date for two different medications count twice, same address can have multiple Rx guest names)",,4,12,3,19,,,,,,,,,,,,
 -,,,,,,,,,,,,,,,,,
 Gaithersburg HELP - City - Eye Exam Totals,,,,,,,,,,,,,,,,,
 Rx included: Eye exam,,,,,,,,,,,,,,,,,
