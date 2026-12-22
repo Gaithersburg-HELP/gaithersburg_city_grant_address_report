@@ -64,3 +64,20 @@ TestFail:
     OutputTestFail Assert
 End Sub
 
+'@TestMethod
+Public Sub TestVerify()
+    On Error GoTo TestFail
+    
+    PasteByMacro ThisWorkbook.path & "\testdata\Verify_AllInGburg_Addrs.csv", AutocorrectAddrsSheet, False
+    
+    Fakes.MsgBox.Returns vbYes
+    userClicks "VerifyAddressesAndTotal"
+    
+    Fakes.MsgBox.Verify.Exactly 1
+    CompareSheetCSV Assert, AutocorrectAddrsSheet.name, ThisWorkbook.path & "\testdata\Verify_AllInGburg_Output.csv"
+ 
+    Exit Sub
+TestFail:
+    OutputTestFail Assert
+End Sub
+

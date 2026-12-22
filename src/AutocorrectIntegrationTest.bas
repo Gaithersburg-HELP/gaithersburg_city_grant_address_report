@@ -78,10 +78,6 @@ Public Sub PasteByMacro(ByVal csvPath As String, ByVal wsheet As Worksheet, Opti
     PasteTestRecords csvPath, "PasteRecords", wsheet, skipError
 End Sub
 
-Public Sub PasteByUserAddrsTestRecords(ByVal csvPath As String)
-    PasteTestRecords csvPath, "InterfaceButtons.PasteAddAddrsRecords"
-End Sub
-
 Public Sub OutputTestFail(ByVal Assert As Object)
     Assert.Fail "Test raised an error: #" & err.Number & " - " & err.Description
 End Sub

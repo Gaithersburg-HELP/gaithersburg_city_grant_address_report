@@ -66,14 +66,6 @@ Public Sub PasteRecords(ByVal sheet As Worksheet, Optional ByVal skipError As Bo
     Application.ScreenUpdating = True
 End Sub
 
-Public Sub PasteAddAddrsRecords()
-    addresses.addAddresses
-    addresses.validateAndTotalAddresses
-End Sub
-
-Public Sub PasteAddRxRecords()
-    totals.computeAndWriteRxTotals
-End Sub
 '@EntryPoint
 Public Sub userClicks(Optional ByVal caller As String)
     Dim confirmResponse As VbMsgBoxResult
@@ -86,7 +78,7 @@ Public Sub userClicks(Optional ByVal caller As String)
     Set wsheet = ThisWorkbook.ActiveSheet
     
     'For naming buttons. Name takes effect on re-run
-    'ActiveSheet.Shapes(Application.caller).name = "PasteAndTotalRxRecords"
+    'ActiveSheet.Shapes(Application.caller).name = "VerifyAddressesAndTotal"
 
     Dim name As String
     If caller <> vbNullString Then
@@ -108,9 +100,12 @@ Public Sub userClicks(Optional ByVal caller As String)
     
     Select Case caller
         Case "PasteAndTotalRecords"
-            PasteAddAddrsRecords
+            addresses.addAddresses
+            addresses.validateAndTotalAddresses
         Case "PasteAndTotalRxRecords"
-            PasteAddRxRecords
+            totals.computeAndWriteRxTotals
+        Case "VerifyAddressesAndTotal"
+            addresses.validateAndTotalAddresses
     End Select
     
     MacroExit wsheet

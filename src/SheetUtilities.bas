@@ -104,7 +104,7 @@ Public Function getBlankRow(ByVal sheetName As String) As Range
     Dim sheet As Worksheet
     Set sheet = ThisWorkbook.Worksheets.[_Default](sheetName)
     Dim col As Long
-    col = 2
+    col = 3
     
     Select Case sheetName
         Case RxTotalsSheet.name, NonRxTotalsSheet.name
@@ -276,8 +276,8 @@ Public Sub SortAddresses()
     Set rngWithSortCol = rng.Resize(ColumnSize:=rng.Columns.count + 1)
 
     rngWithSortCol.Sort _
-        key1:=rngWithSortCol.Cells.item(1, getErrorCol()), _
-        key2:=rngWithSortCol.Cells.item(1, getInCityCol()), _
+        key1:=rngWithSortCol.Cells.item(1, getInCityCol()), _
+        key2:=rngWithSortCol.Cells.item(1, getErrorCol()), _
         key3:=rngWithSortCol.Cells.item(1, rngWithSortCol.Columns.count), _
         order1:=xlAscending, Order2:=xlAscending, Order3:=xlAscending, _
         Header:=xlNo

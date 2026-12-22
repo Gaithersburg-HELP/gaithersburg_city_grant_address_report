@@ -195,9 +195,11 @@ Public Sub validateAddress(ByVal addr As AddressTuple)
     addressAPIKey = getAPIKeys().item(addressValidationKeyname)
     
     Select Case addr.InCity
-        Case InCityCode.Uncorrectable, InCityCode.ValidInCity, InCityCode.ValidNotInCity, InCityCode.FailedAutocorrectNotInCity
+        Case InCityCode.FailedAutocorrectInCity, Uncorrectable, InCityCode.ValidInCity, InCityCode.ValidNotInCity, InCityCode.FailedAutocorrectNotInCity
             Exit Sub
         Case InCityCode.NotYetGburgValidated, InCityCode.NotYetAutocorrected, InCityCode.NeedToReverify
+            addr.error = vbNullString
+            
             Dim rawIsValid As Boolean
             rawIsValid = False
             If addr.InCity = InCityCode.NotYetGburgValidated Then

@@ -96,6 +96,10 @@ Public Sub SetInCity(ByVal code As Variant)
                     pInCity = Uncorrectable
                 Case "Failed autocorrection and geocoded not in city"
                     pInCity = FailedAutocorrectNotInCity
+                Case "Possible but failed autocorrection"
+                    pInCity = FailedAutocorrectInCity
+                Case "Not yet autocorrected"
+                    pInCity = NotYetAutocorrected
                 Case Else
                     pInCity = NotYetGburgValidated
             End Select
