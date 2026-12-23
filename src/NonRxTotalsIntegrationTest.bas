@@ -67,7 +67,7 @@ End Sub
 '@TestMethod
 Public Sub TestVerify()
     On Error GoTo TestFail
-    
+    PasteByMacro ThisWorkbook.path & "\testdata\Verify_AllInGburg.csv", PasteRecordsSheet
     PasteByMacro ThisWorkbook.path & "\testdata\Verify_AllInGburg_Addrs.csv", AutocorrectAddrsSheet, False
     
     Fakes.MsgBox.Returns vbYes

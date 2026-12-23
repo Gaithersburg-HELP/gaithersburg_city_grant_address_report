@@ -10,6 +10,11 @@ Private Sub ModuleInitialize()
     Set Assert = CreateObject("Rubberduck.AssertClass")
 End Sub
 
+'@ModuleCleanup
+Private Sub ModuleCleanup()
+    Set Assert = Nothing
+End Sub
+
 '@TestInitialize
 Private Sub TestInitialize()
     SheetUtilities.TestSetupCleanup

@@ -30,7 +30,7 @@ End Sub
 
 Private Sub writeTotalsSheet()
     Dim rng As Range
-    Set rng = getBlankRow(wsheet.name)
+    Set rng = getBlankRow(wsheet)
      
     rng.Cells(1, 1) = "-"
     rng.Offset(1, 0).Cells(1, 1).Value = title
@@ -67,7 +67,7 @@ End Sub
 
 Private Sub writeReportRow(ByVal program As String, ByVal row As TotalOutputRow)
     Dim rng As Range
-    Set rng = getBlankRow(wsheet.name)
+    Set rng = getBlankRow(wsheet)
     rng.Cells(1, 1).Value = program
     rng.Cells(1, getReportStNoCol()).Value = row.streetNo
     rng.Cells(1, getReportStNameCol()).Value = row.streetName

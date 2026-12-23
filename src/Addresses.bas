@@ -40,11 +40,11 @@ Public Function loadAddresses() As AddressTuples
     Dim appStatus As Variant
     If Application.StatusBar = False Then appStatus = False Else appStatus = Application.StatusBar
     
-    Application.StatusBar = "Loading address 1 of " & getBlankRow(AutocorrectAddrsSheet.name).row
+    Application.StatusBar = "Loading address 1 of " & getBlankRow(AutocorrectAddrsSheet).row
     
     Dim i As Long
     i = 1
-    Do While i <= addressRange.rows.count - 1
+    Do While i <= addressRange.rows.count
         Dim Address As AddressTuple
         Set Address = loadAddrFromAddrsSheet(i)
         
@@ -236,7 +236,7 @@ Public Sub addAddresses()
     i = 1
     Dim addrToAdd As AddressTuple
     Dim tup As Tuple
-    Do While i <= pastedRng.rows.count - 1
+    Do While i <= pastedRng.rows.count
         Set addrToAdd = loadAddrFromPastedSheet(i)
         Set tup = addrToAdd
         
@@ -313,3 +313,36 @@ ValidationError:
     
     Application.StatusBar = appStatus
 End Sub
+
+Public Function importAddresses(Optional ByVal csvPath As String)
+    Dim wbook As Workbook
+    Set wbook = FileUtilities.getWorkbook(csvPath)
+    
+    If wbook Is Nothing Then
+        Exit Function
+    End If
+    
+    getDataRng(AutocorrectAddrsSheet).ClearContents
+    
+    Dim versionNum As String
+    versionNum = getVersionNum(wbook.Worksheets.[_Default](1))
+    
+    'v4 is a complete change in sheet format
+    If InStr(1, versionNum, "version 3") Then
+        wbook.Worksheets.[_Default]("Needs Autocorrect").UsedRange.Offset(1, 0).Resize(, 11).Copy
+        PasteRecords AutocorrectAddrsSheet
+        
+        wbook.Worksheets.[_Default]("Addresses").UsedRange.Offset(1, 0).Resize(, 11).Copy
+        PasteRecords AutocorrectAddrsSheet
+        
+        wbook.Worksheets.[_Default]("Discards").UsedRange.Offset(1, 0).Resize(, 11).Copy
+        PasteRecords AutocorrectAddrsSheet
+    Else
+        getDataRng(wbook.Worksheets.[_Default](AutocorrectAddrsSheet.name)).Copy
+        PasteRecords AutocorrectAddrsSheet, False
+    End If
+    
+    ' Clear clipboard before closing to avoid "there is a large amount of info on the clipboard" dialog
+    setClipboardToBlankLine
+    wbook.Close
+End Function

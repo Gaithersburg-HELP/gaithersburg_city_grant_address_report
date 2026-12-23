@@ -49,7 +49,7 @@ Public Function computeNonRxTotals(ByVal totals As Collection, ByVal addresses A
     
     Dim i As Long
     i = 1
-    Do While i <= recordRng.rows.count - 1
+    Do While i <= recordRng.rows.count
         Dim Total As Total
         Dim record As NonRxTuple
         Set record = New NonRxTuple
@@ -179,7 +179,7 @@ Public Function computeRxTotals(ByVal totals As Collection, ByVal addresses As A
 
     Dim i As Long
     i = 1
-    Do While i <= recordRng.rows.count - 1
+    Do While i <= recordRng.rows.count
         Dim Total As Total
         Dim record As RxTuple
         Set record = New RxTuple

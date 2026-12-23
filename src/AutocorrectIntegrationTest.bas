@@ -95,6 +95,9 @@ Public Sub TestAllAddresses_1()
     Fakes.MsgBox.Verify.Once
     CompareSheetCSV Assert, AutocorrectAddrsSheet.name, ThisWorkbook.path & "\testdata\AllAddresses_1_Addrs.csv"
  
+    userClicks "VerifyAddressesAndTotal"
+    CompareSheetCSV Assert, AutocorrectAddrsSheet.name, ThisWorkbook.path & "\testdata\AllAddresses_1_Addrs.csv"
+ 
     Exit Sub
 TestFail:
     OutputTestFail Assert

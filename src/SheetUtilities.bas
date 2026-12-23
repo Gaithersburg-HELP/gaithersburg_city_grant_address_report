@@ -100,13 +100,11 @@ Public Function getAPIKeyRng() As Range
 End Function
 
 '@Description("Returns blank row after all data, assuming given column is filled in last row")
-Public Function getBlankRow(ByVal sheetName As String) As Range
-    Dim sheet As Worksheet
-    Set sheet = ThisWorkbook.Worksheets.[_Default](sheetName)
+Public Function getBlankRow(ByVal sheet As Worksheet) As Range
     Dim col As Long
     col = 3
     
-    Select Case sheetName
+    Select Case sheet.name
         Case RxTotalsSheet.name, NonRxTotalsSheet.name
             col = 1
     End Select
@@ -115,8 +113,12 @@ Public Function getBlankRow(ByVal sheetName As String) As Range
 End Function
 
 
-Public Function getVersionNum() As String
-    getVersionNum = PasteRecordsSheet.Cells.item(1, 1).Value
+Public Function getVersionNum(Optional ByVal wsheet As Worksheet) As String
+    If wsheet Is Nothing Then
+        getVersionNum = PasteRecordsSheet.Cells.item(1, 1).Value
+    Else
+        getVersionNum = wsheet.Cells.item(1, 1).Value
+    End If
 End Function
 
 Public Function getUserEntryFieldsRng() As Range
@@ -160,9 +162,22 @@ Public Function getSheetDescriptorRng(ByVal wsheet As Worksheet) As Range
     Set getSheetDescriptorRng = wsheet.Cells(1, 1)
 End Function
 
-'@Description("Always adds one blank row to data range below headers")
+Public Function getFirstRowNum() As Long
+    getFirstRowNum = 3
+End Function
+
+'@Description("If data is blank, returns first blank row. Otherwise all rows should have data.")
 Public Function getDataRng(ByVal wsheet As Worksheet) As Range
-    Set getDataRng = wsheet.UsedRange.Offset(2).Resize(wsheet.UsedRange.rows.count - 1)
+    ' Cannot use UsedRange, known to be calculated weirdly and to add some number of blank rows
+    Dim blank As Range
+    Set blank = getBlankRow(wsheet)
+    If blank.row = getFirstRowNum() Then
+        Set getDataRng = blank
+    Else
+        Dim lastCol As Long
+        lastCol = wsheet.Cells(getFirstRowNum() - 1, 1).End(xlToRight).Column
+        Set getDataRng = wsheet.rows(CStr(getFirstRowNum()) & ":" & CStr(blank.row - 1)).Resize(, lastCol)
+    End If
 End Function
 
 Public Sub ProtectSheet(ByVal wsheet As Worksheet)
@@ -256,6 +271,10 @@ Public Function getValidatedAddressCol() As Long
     getValidatedAddressCol = 4
 End Function
 
+Public Function getRawAddressCol() As Long
+    getRawAddressCol = 7
+End Function
+
 Public Function getErrorCol() As Long
     getErrorCol = 1
 End Function
@@ -269,7 +288,7 @@ Public Sub SortAddresses()
         ' insert second word of address into temporary sort column to right of data
         ' NOTE don't use column to left of data, when tests fail then sometimes this
         ' column doesn't get deleted
-        row.Offset(0, 1).Cells(1, rng.Columns.count).Value = LWordTrim(LWordTrim(row.Cells(1, getValidatedAddressCol()).Value)(1))(0)
+        row.Offset(0, 1).Cells(1, rng.Columns.count).Value = LWordTrim(LWordTrim(row.Cells(1, getRawAddressCol()).Value)(1))(0)
     Next row
     
     Dim rngWithSortCol As Range

@@ -28,7 +28,6 @@ Public Function MacroEntry(ByVal wsheetToReturn As Worksheet) As Boolean
     MacroEntry = True
 End Function
 
-
 Public Sub MacroExit(ByVal wsheetToReturn As Worksheet)
     Dim i As Long
     For i = 1 To ThisWorkbook.Sheets.count
@@ -59,7 +58,7 @@ Public Sub PasteRecords(ByVal sheet As Worksheet, Optional ByVal skipError As Bo
         startCol = 1
     End If
 
-    getBlankRow(sheet.name).Cells.item(1, startCol).PasteSpecial Paste:=xlPasteValues
+    getBlankRow(sheet).Cells.item(1, startCol).PasteSpecial Paste:=xlPasteValues
     
     sheet.Cells.item(1, 1).Select
   
@@ -67,7 +66,7 @@ Public Sub PasteRecords(ByVal sheet As Worksheet, Optional ByVal skipError As Bo
 End Sub
 
 '@EntryPoint
-Public Sub userClicks(Optional ByVal caller As String)
+Public Sub userClicks(Optional ByVal testCaller As String, Optional ByVal csvPath As String)
     Dim confirmResponse As VbMsgBoxResult
     confirmResponse = MsgBox("Are you sure you wish to continue?", vbYesNo + vbQuestion, "Confirmation")
     If confirmResponse = vbNo Then
@@ -81,8 +80,8 @@ Public Sub userClicks(Optional ByVal caller As String)
     'ActiveSheet.Shapes(Application.caller).name = "VerifyAddressesAndTotal"
 
     Dim name As String
-    If caller <> vbNullString Then
-        name = caller
+    If testCaller <> vbNullString Then
+        name = testCaller
     Else
         name = Application.caller
     End If
@@ -98,14 +97,19 @@ Public Sub userClicks(Optional ByVal caller As String)
         
     If Not MacroEntry(wsheet) Then Exit Sub
     
-    Select Case caller
+    Select Case name
         Case "PasteAndTotalRecords"
             addresses.addAddresses
-            addresses.validateAndTotalAddresses
         Case "PasteAndTotalRxRecords"
             totals.computeAndWriteRxTotals
         Case "VerifyAddressesAndTotal"
             addresses.validateAndTotalAddresses
+        Case "ImportRecords"
+            If csvPath <> vbNullString Then
+                addresses.importAddresses csvPath
+            Else
+                addresses.importAddresses
+            End If
     End Select
     
     MacroExit wsheet
